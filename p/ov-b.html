@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchard Valley Doodles · Prototype B · Nearly a decade in the making</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2F4A3A; --green-deep:#243A2D; --parch:#F3EEE3; --paper:#FAF7F0; --copper:#B87333; --copper-text:#8C5A2B; --copper-light:#E3B17E;
+  --ink:#24302A; --muted:#5B6660; --line:#DDD4C3;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Montserrat", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--parch);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-left))}
+.caps{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:92px;gap:20px}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none}
+.logo{text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo b{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:.14em;text-transform:uppercase}
+.logo small{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--copper-text);margin-top:6px;font-weight:600}
+.right{display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--green);color:var(--parch);text-decoration:none;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;border:1.5px solid var(--green);border-radius:2px}
+.btn.light{background:var(--parch);color:var(--green);border-color:var(--parch)}
+.btn.outline{background:transparent;color:var(--parch);border-color:rgba(243,238,227,.6)}
+.menu{display:none;width:48px;height:48px;border:1px solid var(--line);background:transparent;align-items:center;justify-content:center}
+.menu i{display:block;width:20px;height:1.6px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;min-height:640px}
+.hero .panel{background:var(--green);color:var(--parch);padding:80px max(56px, calc((100vw - 1240px)/2 + 20px));padding-right:64px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero .panel svg.branch{position:absolute;right:-36px;bottom:-46px;width:240px;opacity:.18}
+.hero .caps{color:var(--copper-light)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(52px,6.4vw,96px);line-height:.98;letter-spacing:-.01em;margin:22px 0 26px}
+h1 em{font-style:italic;color:var(--copper-light)}
+.hero p{font-size:18px;line-height:1.7;max-width:30em;margin:0 0 34px;color:#E8E3D6}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .photo{position:relative}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.hero .photo figcaption{position:absolute;left:20px;bottom:20px;background:rgba(36,58,45,.85);color:var(--parch);font-size:12px;letter-spacing:.06em;padding:8px 12px}
+
+.rule{display:flex;align-items:center;gap:18px;justify-content:center;color:var(--copper-text)}
+.rule::before,.rule::after{content:"";height:1px;width:70px;background:var(--line)}
+section.growth .wrap{padding-top:110px;padding-bottom:110px}
+.center{text-align:center;max-width:48em;margin:0 auto}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.4vw,60px);line-height:1.05;margin:16px 0 18px}
+.center p{color:var(--muted);font-size:17px;margin:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stage{padding:44px 36px;border-right:1px solid var(--line)}
+.stage:last-child{border-right:0}
+.stage svg{width:54px;height:54px;color:var(--copper-text)}
+.stage .caps{color:var(--copper-text);margin-top:18px}
+.stage h3{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.1;margin:8px 0 12px}
+.stage p{margin:0;color:var(--muted);font-size:15.5px}
+.dams{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.dams figure{margin:0}
+.dams img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.dams figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+mark.confirm{background:#FFF1C9;color:#5b4300;padding:1px 6px;font-size:11.5px;font-weight:600;letter-spacing:0;border-radius:4px}
+
+section.define{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.define .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding-top:100px;padding-bottom:100px}
+.defcard{border:1.5px solid var(--copper);padding:44px;position:relative;background:var(--paper)}
+.defcard::before{content:"Ul·tra";position:absolute;top:-16px;left:32px;background:var(--paper);padding:0 12px;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--copper-text)}
+.defcard .def{font-family:var(--serif);font-size:30px;line-height:1.3;margin:0 0 20px}
+.defcard p{margin:0 0 12px;color:var(--muted)}
+.defcard small{display:block;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:20px}
+.roots p{color:var(--muted);font-size:17px}
+.partners{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.partners span{border:1px solid var(--line);padding:12px 16px;font-size:13px;letter-spacing:.06em;background:#fff}
+
+section.gallery .wrap{padding-top:100px;padding-bottom:100px}
+.grid4{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px;margin-top:48px}
+.grid4 img{width:100%;height:100%;object-fit:cover}
+.grid4 img:first-child{grid-row:1/3}
+.gnote{text-align:center;color:var(--muted);font-size:13.5px;margin-top:18px}
+
+section.apply{background:var(--green-deep);color:var(--parch)}
+section.apply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:100px;padding-bottom:100px;align-items:start}
+section.apply .caps{color:var(--copper-light)}
+section.apply p{color:#DCD6C8;font-size:17px}
+.ghl{border:1.5px dashed rgba(243,238,227,.45);min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:rgba(255,255,255,.04)}
+.ghl b{font-size:16px;letter-spacing:.02em}
+.ghl span{font-size:13.5px;color:#C9C3B4;max-width:26em;margin-top:8px}
+footer{background:var(--parch);font-size:13.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:36px;padding-bottom:36px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+.proto{background:var(--green);color:#D9D3C4;font-size:12.5px;text-align:center;padding:10px 16px}
+
+@media (max-width:1000px){
+  header .wrap{grid-template-columns:auto 1fr auto;height:76px}
+  header nav{display:none} .right .btn{display:none} .menu{display:inline-flex}
+  .logo{align-items:flex-start;text-align:left}
+  .logo b{font-size:22px}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero .photo{order:-1;height:340px}
+  .hero .panel{padding:48px 24px 56px}
+  .three{grid-template-columns:1fr}
+  .stage{border-right:0;border-bottom:1px solid var(--line);padding:36px 4px}
+  .stage:last-child{border-bottom:0}
+  section.define .wrap,section.apply .wrap{grid-template-columns:1fr;gap:48px}
+  .grid4{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .grid4 img{aspect-ratio:1/1;height:auto}
+  .grid4 img:first-child{grid-column:1/3;grid-row:auto;aspect-ratio:4/3}
+  section.growth .wrap,section.define .wrap,section.gallery .wrap,section.apply .wrap{padding-top:68px;padding-bottom:68px}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .logo b{font-size:18px;letter-spacing:.1em}
+  .logo small{letter-spacing:.4em}
+  .hero .photo{height:280px}
+  .hero p{font-size:16.5px}
+  .defcard{padding:34px 24px}
+  .defcard .def{font-size:24px}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav class="caps" aria-label="Main"><a href="#">Puppies</a><a href="#">The Ultra</a><a href="#">Our dams</a></nav>
+  <a class="logo" href="#" aria-label="Orchard Valley Doodles home"><b>Orchard Valley</b><small>Doodles</small></a>
+  <div class="right"><a class="btn" href="#apply">Apply</a><button class="menu" aria-label="Open menu"><i></i></button></div>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="panel">
+    <div class="caps">Ultra Bernedoodles</div>
+    <h1>Nearly a decade <em>in the making.</em></h1>
+    <p>An Ultra Bernedoodle carries more Bernese Mountain Dog than Poodle. Getting there took years of genetic testing, pedigree review and careful pairings. Like a good orchard, it couldn’t be rushed.</p>
+    <div class="ctas"><a class="btn light" href="#ultra">Meet the Ultra</a><a class="btn outline" href="#">See puppies</a></div>
+    <svg class="branch" viewBox="0 0 300 300" fill="none" stroke="#F3EEE3" stroke-width="2" aria-hidden="true"><path d="M20 290 C80 220 140 170 280 40"/><path d="M90 215 C70 180 75 150 95 125 C110 160 108 190 90 215Z"/><path d="M140 168 C150 130 175 110 205 105 C195 140 175 160 140 168Z"/><path d="M190 120 C180 90 190 60 215 45 C225 78 215 102 190 120Z"/><path d="M118 190 C150 195 175 210 190 235 C158 238 135 222 118 190Z"/><circle cx="235" cy="150" r="14"/><path d="M235 136 C236 128 240 124 246 122"/></svg>
+  </div>
+  <figure class="photo" style="margin:0"><img src="../img/ov/bernese-dam-grass.jpg" alt="A tri-color Bernese-type dog lying in green grass"><figcaption>From the Orchard Valley gallery</figcaption></figure>
+</section>
+
+<section class="growth"><div class="wrap">
+  <div class="center">
+    <div class="rule caps">Roots · Branches · Fruit</div>
+    <h2>Good puppies are grown, not rushed.</h2>
+    <p>Every Orchard Valley litter starts long before the puppies do.</p>
+  </div>
+  <div class="three">
+    <div class="stage">
+      <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M27 6v22"/><path d="M27 28c-6 4-10 10-12 20"/><path d="M27 28c6 4 10 10 12 20"/><path d="M27 32v16"/><path d="M15 48h24"/></svg>
+      <div class="caps">Roots</div>
+      <h3>The parents</h3>
+      <p>Our dams and sires are the roots of every litter. Meet them on our Dams and Sires pages before you meet their puppies.</p>
+      <div class="dams">
+        <figure><img src="../img/ov/dam-brown-sitting.jpg" alt="An adult brown and white Bernedoodle sitting on grass"><figcaption>[Name, from the Dams page]</figcaption></figure>
+        <figure><img src="../img/ov/dam-grass-lying.jpg" alt="An adult tri-color Bernedoodle lying on grass" style="object-position:40% 50%"><figcaption>[Name, from the Dams page]</figcaption></figure>
+      </div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 46C20 36 30 26 46 8"/><path d="M20 36c-4-6-3-12 2-16 2 6 1 11-2 16Z"/><path d="M30 26c2-7 7-10 13-10-2 6-6 9-13 10Z"/><path d="M24 33c6 0 11 3 14 8-6 1-11-2-14-8Z"/></svg>
+      <div class="caps">Branches</div>
+      <h3>The pairings</h3>
+      <p>Pairings are chosen through pedigree review, genetic testing and selective breeding, aimed at the traits that make an Ultra.</p>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="27" cy="31" r="15"/><path d="M27 16c0-5 3-8 8-9"/><path d="M27 16c-3-4-8-5-12-3 3 4 8 5 12 3Z"/></svg>
+      <div class="caps">Fruit</div>
+      <h3>The puppies</h3>
+      <p>Ultras tend to inherit the Bernese teddy-bear structure, relaxed temperament and straighter coat, with low to non-shedding coat genetics.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="define" id="ultra"><div class="wrap">
+  <div class="defcard">
+    <p class="def">An Ultra Bernedoodle has a higher percentage of Bernese Mountain Dog genetics than Poodle genetics.</p>
+    <p>So Ultras tend to show more of the Bernese look and temperament, while keeping the low to non-shedding coat genetics families come to Bernedoodles for.</p>
+    <small>Coats vary, and no dog is guaranteed to be allergy-safe.</small>
+  </div>
+  <div class="roots">
+    <div class="caps" style="color:var(--copper-text)">Shared roots</div>
+    <h2>Part of a bigger orchard.</h2>
+    <p>We work alongside our co-breeders, Rocky Road Doodles in Salt Lake City, Utah, and Namaste Bernedoodles in Dallas, Texas. Our shared focus is building the best bloodlines we can for Ultra Bernedoodles.</p>
+    <div class="partners"><span>Rocky Road Doodles · Utah</span><span>Namaste Bernedoodles · Texas</span></div>
+  </div>
+</div></section>
+
+<section class="gallery"><div class="wrap">
+  <div class="center">
+    <div class="rule caps">From our gallery</div>
+    <h2>The harvest.</h2>
+  </div>
+  <div class="grid4">
+    <img src="../img/ov/pup-autumn-tri.jpg" alt="A tri-color Bernedoodle puppy sitting on a knit cushion among autumn leaves">
+    <img src="../img/ov/pup-autumn-red.jpg" alt="A red and white Bernedoodle puppy sitting outdoors in autumn" style="object-position:50% 40%">
+    <img src="../img/ov/pup-merle-flowers.jpg" alt="A merle Bernedoodle puppy sitting in front of colorful flowers">
+    <img src="../img/ov/pup-stump-apricot.jpg" alt="A red and white Bernedoodle puppy with a blue ribbon sitting on a tree stump">
+    <img src="../img/ov/three-on-stairs.jpg" alt="Three tri-color Bernedoodle puppies sitting on white stairs">
+  </div>
+  <p class="gnote">From the Orchard Valley gallery. For puppies available now, see the Puppies page.</p>
+</div></section>
+
+<section class="apply" id="apply"><div class="wrap">
+  <div>
+    <div class="caps">Apply</div>
+    <h2>Plant your name on the list.</h2>
+    <p>Tell us about your family and the Ultra you’re hoping for. We’ll be in touch about upcoming litters.</p>
+  </div>
+  <div class="ghl" role="note" aria-label="Form slot"><b>GoHighLevel application form goes here</b><span>The existing Orchard Valley form, embedded as it is today. Not rebuilt in this prototype.</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#" style="align-items:flex-start;text-align:left"><b style="font-size:20px">Orchard Valley</b><small>Doodles</small></a>
+  <nav class="caps" aria-label="Footer"><a href="#">Puppies</a><a href="#">The Ultra</a><a href="#">FAQs</a><a href="#">Privacy</a></nav>
+  <div>Where we’re based: <mark class="confirm">owners to confirm wording</mark></div>
+</div></footer>
+<div class="proto">Prototype B for review. Not the live site. Photos and quoted lines are from orchardvalleydoodles.com.</div>
+<a href="../" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(20,20,20,.86);color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:12px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; All six directions</a>
+</body>
+</html>

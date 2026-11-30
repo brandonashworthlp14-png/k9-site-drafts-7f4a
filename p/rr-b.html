@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocky Road Doodles · Prototype B · See everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cocoa:#3A2418; --pink:#F4C9D0; --pink-soft:#FBE7EA; --caramel:#C98A3B; --caramel-text:#7A4B12;
+  --bg:#FFFAF6; --card:#FFFFFF; --muted:#6E5A50; --line:#EADDD3; --ok:#2F6B4F;
+  --sans:"DM Sans", system-ui, sans-serif; --mono:"DM Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--cocoa);font-family:var(--sans);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-left))}
+header{background:var(--card);border-bottom:1px solid var(--line);position:relative;z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none}
+.dots{display:flex}
+.dots i{width:18px;height:18px;border-radius:50%;display:block;margin-left:-6px;border:2px solid var(--card)}
+.dots i:nth-child(1){background:var(--cocoa);margin-left:0}
+.dots i:nth-child(2){background:var(--pink)}
+.dots i:nth-child(3){background:var(--caramel)}
+.mark b{font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--cocoa);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border:2px solid var(--cocoa)}
+.btn.line{background:transparent;color:var(--cocoa)}
+.menu{display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:transparent;align-items:center;justify-content:center}
+.menu i{display:block;width:20px;height:2px;background:var(--cocoa);box-shadow:0 6px 0 var(--cocoa),0 -6px 0 var(--cocoa)}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--caramel-text)}
+
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:72px;padding-bottom:84px;align-items:center}
+h1{font-weight:800;font-size:clamp(42px,5.4vw,74px);line-height:1.0;letter-spacing:-.035em;margin:16px 0 22px}
+h1 span{background:linear-gradient(transparent 62%, var(--pink) 62%);padding:0 4px;margin:0 -4px}
+.lede{font-size:20px;line-height:1.55;color:#4a3328;margin:0 0 30px;max-width:32em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.checks{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16px;align-items:start}
+.checks li::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--cocoa) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4C9D0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+
+.board{background:var(--pink);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:16px;position:relative}
+.ev{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(58,36,24,.12)}
+.ev .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.ev .lbl b{color:var(--cocoa);font-weight:500}
+.ev.photo{grid-column:1/3}
+.ev.photo img{aspect-ratio:16/7;object-fit:cover;width:100%}
+.ev.cert img{aspect-ratio:3/2;object-fit:cover;width:100%;object-position:50% 30%}
+.ev.dna{padding:16px 16px 6px}
+.ev.dna h4{margin:0 0 10px;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ev.dna ul{list-style:none;margin:0;padding:0}
+.ev.dna li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ev.dna li:last-child{border:0}
+.ev.dna li span{font-family:var(--mono);font-size:12px;color:var(--ok)}
+
+.why{background:var(--cocoa);color:#fff}
+.why .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center;padding-top:44px;padding-bottom:44px}
+.why .big{font-weight:800;font-size:76px;line-height:1;letter-spacing:-.04em;color:var(--pink)}
+.why .big .pre{display:block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#d7c2b8;margin:0 0 6px}
+.why p{margin:0;font-size:18px;max-width:46em;color:#F6E9E2}
+.why small{display:block;font-family:var(--mono);font-size:12px;color:#d7c2b8;margin-top:10px}
+.why .btn{background:var(--pink);color:var(--cocoa);border-color:var(--pink);white-space:nowrap}
+
+section.parents .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center;padding-top:100px;padding-bottom:100px}
+h2{font-weight:800;font-size:clamp(32px,3.8vw,50px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 18px}
+.sub{color:#4a3328;font-size:18px;margin:0 0 20px}
+.facts{display:grid;gap:12px;margin-top:20px}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.fact b{font-family:var(--mono);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--caramel-text);padding-top:2px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(58,36,24,.10);display:grid;grid-template-columns:.9fr 1.1fr}
+.pcard img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.pcard .body{padding:26px}
+.pcard h3{margin:4px 0 2px;font-size:26px;letter-spacing:-.02em}
+.pcard .role{font-size:14px;color:var(--muted);margin-bottom:16px}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:9px 12px;border-radius:10px;background:var(--pink-soft)}
+.row span{font-family:var(--mono);font-size:12.5px;color:var(--cocoa)}
+.row.pending{background:#F4EFEA}
+.row.pending span{color:var(--muted)}
+.example{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+
+section.road{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.road .wrap{padding-top:96px;padding-bottom:100px}
+.road-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.road-head p{max-width:30em;margin:0;color:#4a3328}
+.timeline{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:repeating-linear-gradient(90deg,var(--caramel) 0 10px,transparent 10px 18px)}
+.timeline li{position:relative}
+.timeline .n{width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--pink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;position:relative;margin-bottom:18px}
+.timeline .when{font-family:var(--mono);font-size:12.5px;color:var(--caramel-text);text-transform:uppercase;letter-spacing:.04em}
+.timeline h3{margin:4px 0 8px;font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.timeline p{margin:0;font-size:15px;color:#4a3328}
+.after{margin-top:40px;display:flex;gap:16px;align-items:center;background:var(--pink-soft);border-radius:14px;padding:18px 22px;font-size:16px}
+.after b{font-family:var(--mono);font-weight:500;font-size:13px;background:var(--cocoa);color:#fff;border-radius:8px;padding:6px 10px;white-space:nowrap}
+
+section.honest .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;padding-top:100px;padding-bottom:100px}
+.warranty{background:var(--cocoa);color:#fff;border-radius:20px;padding:34px;margin-top:28px}
+.warranty p{margin:0 0 22px;color:#F6E9E2}
+.warranty .btn{background:var(--pink);color:var(--cocoa);border-color:var(--pink)}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line);padding:20px 0}
+.qa summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.qa summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--caramel-text)}
+.qa details[open] summary::after{content:"–"}
+.qa p{margin:10px 0 0;color:#4a3328;font-size:16px}
+
+section.reviews{background:var(--pink-soft)}
+section.reviews .wrap{padding-top:90px;padding-bottom:90px}
+.revs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.rev{background:var(--card);border-radius:18px;padding:30px}
+.rev .stars{color:var(--caramel-text);letter-spacing:3px}
+.rev p{font-size:19px;line-height:1.5;margin:12px 0 16px}
+.rev cite{font-style:normal;font-size:14px;color:var(--muted)}
+.rev cite b{color:var(--cocoa)}
+
+.ask .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:96px;padding-bottom:96px;align-items:start}
+.ghl{border:2px dashed #CDB7A8;border-radius:16px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--card)}
+.ghl b{font-size:17px}
+.ghl span{font-size:14px;color:var(--muted);max-width:26em;margin-top:8px}
+footer{background:var(--cocoa);color:#E9D9D0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px;align-items:center}
+footer .mark b{color:#fff}
+footer .dots i{border-color:var(--cocoa)}
+footer nav{gap:20px;flex-wrap:wrap;font-weight:400;font-size:14px}
+.proto{background:#25170f;color:#cdb8ac;font-size:12.5px;text-align:center;padding:10px 16px}
+
+@media (max-width:980px){
+  nav{display:none} header .btn{display:none} .menu{display:inline-flex}
+  .hero .wrap,section.parents .wrap,section.honest .wrap,.ask .wrap{grid-template-columns:1fr;gap:40px}
+  .hero .wrap{padding-top:36px;padding-bottom:56px}
+  .why .wrap{grid-template-columns:1fr;gap:16px}
+  .timeline{grid-template-columns:1fr;gap:0}
+  .timeline::before{left:21px;right:auto;top:0;bottom:0;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--caramel) 0 10px,transparent 10px 18px)}
+  .timeline li{display:grid;grid-template-columns:44px 1fr;gap:18px;padding-bottom:26px}
+  .timeline .n{margin:0}
+  .revs{grid-template-columns:1fr}
+  section.parents .wrap,section.road .wrap,section.honest .wrap,section.reviews .wrap,.ask .wrap{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .lede{font-size:18px}
+  .mark b{font-size:15px}
+  .board{padding:14px;gap:10px;border-radius:18px}
+  .board{grid-template-columns:1fr 1fr}
+  .hero .wrap{gap:0}
+  .hero .wrap > div:first-child{display:contents}
+  .hero .kicker{order:1} .hero h1{order:2} .hero .lede{order:3} .hero .ctas{order:4}
+  .board{order:5;margin-top:30px} .checks{order:6}
+  .ev.dna{grid-column:1/3}
+  .ev .lbl{font-size:10.5px;padding:8px 10px}
+  .ev.dna li{font-size:13px}
+  .pcard{grid-template-columns:1fr}
+  .pcard img{min-height:0;aspect-ratio:4/3}
+  .fact{grid-template-columns:1fr;gap:4px}
+  .why .big{font-size:60px}
+  .after{flex-direction:column;align-items:flex-start}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="#" aria-label="Rocky Road Doodles home"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Rocky Road Doodles</b></a>
+  <nav aria-label="Main"><a href="#">Current litters</a><a href="#">Moms &amp; Dads</a><a href="#">Pricing</a><a href="#">Reviews</a><a href="#">FAQ</a></nav>
+  <a class="btn" href="#ask">Ask us anything</a>
+  <button class="menu" aria-label="Open menu"><i></i></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Before you put down a deposit</div>
+    <h1>See everything <span>before</span> you decide.</h1>
+    <p class="lede">Buying a puppy you haven’t met takes trust. So we put the parents’ DNA and health results, our deposit rules and your puppy’s trip home where you can check them first.</p>
+    <div class="ctas"><a class="btn" href="#parents">Meet the parents</a><a class="btn line" href="#road">How deposits work</a></div>
+    <ul class="checks">
+      <li>Each parent’s DNA results, listed on their own card</li>
+      <li>Hips, elbows, knees and heart checks, with “Pending” shown honestly</li>
+      <li>Deposit and payment rules in plain words</li>
+      <li>How your puppy travels: in the cabin, never as cargo</li>
+    </ul>
+  </div>
+  <div class="board" aria-label="Examples of what you can check">
+    <figure class="ev photo" style="margin:0"><img src="../img/rr/litter-lineup.jpg" alt="Seven Bernedoodle puppies lined up on a couch wearing colored ribbons"><div class="lbl"><b>Litter photos</b><span>Current Litters page</span></div></figure>
+    <figure class="ev cert" style="margin:0"><img src="../img/rr/ofa-cert.jpg" alt="An Orthopedic Foundation for Animals certificate for one of the Rocky Road moms, with the owner's name hidden"><div class="lbl"><b>OFA certificate</b><span>Moms page</span></div></figure>
+    <div class="ev dna">
+      <h4>DNA panel · Animal Genetics</h4>
+      <ul>
+        <li>Degenerative myelopathy (DM)<span>on card</span></li>
+        <li>PRA-prcd (eye)<span>on card</span></li>
+        <li>von Willebrand type 1<span>on card</span></li>
+        <li>NEwS · CDPA · CDDY<span>on card</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="big"><small class="pre">nearly</small>18%</div>
+  <p>Pet fraud makes up nearly 18 percent of the online shopping scams reported to the Better Business Bureau, which advises families to see a puppy in person or on live video before paying. You should be careful. So check us.<small>Source: BBB figures reported by 95.3 MNC, November 24, 2025</small></p>
+  <a class="btn" href="#parents">Start checking</a>
+</div></section>
+
+<section class="parents" id="parents"><div class="wrap">
+  <div>
+    <div class="kicker">The parents, on the record</div>
+    <h2>Each mom and dad has a card. Read it before you choose.</h2>
+    <p class="sub">Most of our parent dogs are DNA tested through Animal Genetics, and each dog’s results are listed on their card on our Moms and Dads pages.</p>
+    <div class="facts">
+      <div class="fact"><b>Before breeding</b><span>We check DNA results before a dog is bred, and use them when choosing pairs. We never pair two merles and we don’t breed dogs that carry CDPA.</span></div>
+      <div class="fact"><b>As they mature</b><span>Most parents have hips evaluated (PennHIP or OFA), and elbows, knees and heart checked through OFA. Results still in progress show as “Pending.”</span></div>
+      <div class="fact"><b>Your puppy</b><span>You’re welcome to DNA test your puppy. Breed-ancestry tests often don’t match a multigenerational pedigree, so our contract doesn’t guarantee ancestry results.</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="pcard">
+      <img src="../img/rr/parent-merle.jpg" alt="An adult merle Bernedoodle sitting on a sidewalk beside a lawn">
+      <div class="body">
+        <div class="kicker">Parent · Example card</div>
+        <h3>[Dog’s name]</h3>
+        <div class="role">[Generation and size, from the dog’s card]</div>
+        <div class="rows">
+          <div class="row">DNA panel<span>results as listed</span></div>
+          <div class="row">Hips · PennHIP or OFA<span>result as listed</span></div>
+          <div class="row">Heart · OFA<span>result as listed</span></div>
+          <div class="row">Knees · OFA<span>result as listed</span></div>
+          <div class="row pending">Elbows · OFA<span>Pending</span></div>
+        </div>
+        <div class="example">Layout example only. Real names and results come from each dog’s card on the Moms and Dads pages.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="road" id="road"><div class="wrap">
+  <div class="road-head">
+    <div><div class="kicker">The road from deposit to doorstep</div><h2>Every step, every payment, before you start.</h2></div>
+    <p>No surprises at the end. Here’s what you pay, when, and what it covers.</p>
+  </div>
+  <ol class="timeline">
+    <li><div class="n">1</div><div><div class="when">Anytime</div><h3>$500 waitlist deposit</h3><p>Holds your place in line. If the right puppy isn’t available, it rolls over to a later litter, and it’s good with our partner programs.</p></div></li>
+    <li><div class="n">2</div><div><div class="when">About 6–7 weeks</div><h3>Selection day</h3><p>Families choose in the order deposits came in.</p></div></li>
+    <li><div class="n">3</div><div><div class="when">After you choose</div><h3>Down payment and contract</h3><p>$1,500 standard or $3,000 premium. Your puppy is reserved once we have your signed contract and down payment.</p></div></li>
+    <li><div class="n">4</div><div><div class="when">5 business days before</div><h3>Final payment</h3><p>Zelle, Venmo, bank transfer or card (3% fee). No cash or payment at pickup.</p></div></li>
+    <li><div class="n">5</div><div><div class="when">8 weeks</div><h3>Home day</h3><p>Meet us at the Salt Lake City airport, or book a flight nanny who carries your puppy in the cabin. Never cargo.</p></div></li>
+  </ol>
+  <div class="after"><b>Within 36 hours</b><span>Take your puppy to your vet. It’s required for the health warranty in your contract.</span></div>
+</div></section>
+
+<section class="honest"><div class="wrap">
+  <div>
+    <div class="kicker">In writing</div>
+    <h2>The hard questions, answered plainly.</h2>
+    <div class="warranty">
+      <p>The current Canine Concepts LLC puppy contract includes a genetic health warranty for serious, life-altering genetic disease until your dog’s first birthday, subject to its documentation requirements, exclusions and remedy limits.</p>
+      <a class="btn" href="#">Read the puppy contract</a>
+    </div>
+  </div>
+  <div class="qa">
+    <details open><summary>Is my deposit refundable?</summary><p>No. Deposits and down payments are non-refundable and go toward your puppy’s price. Your $500 waitlist deposit rolls over to a later litter if the right puppy isn’t available. If anything happens to the puppy, we refund your down payment.</p></details>
+    <details open><summary>Will my puppy fly as cargo?</summary><p>Never. A flight nanny flies with your puppy in the cabin and hands them to you at your nearest major airport. Flight nannies are a separate company you pay directly, usually $895 to $1,295 or more.</p></details>
+    <details><summary>Do puppies come with breeding rights?</summary><p>No. Puppies go home sterilized or on a spay and neuter agreement.</p></details>
+    <details><summary>What comes home with my puppy?</summary><p>A swag bag with a collar and leash, food, a toy, a Snuggle Puppy, a blanket, a brush, shot and health records, and a health certificate.</p></details>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="kicker">What families say about how open we are</div>
+  <h2>Read it from families who checked first.</h2>
+  <div class="revs">
+    <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“They were very communicative, transparent and provided support every step of the way.”</p><cite><b>Katie L.</b> · Google review, November 2026</cite></div>
+    <div class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“They put a lot of effort into health testing their dogs, and they are transparent about the test results.”</p><cite><b>Karla R.</b> · Google review, November 2026</cite></div>
+  </div>
+</div></section>
+
+<section class="ask" id="ask"><div class="wrap">
+  <div>
+    <div class="kicker">Still checking?</div>
+    <h2>Ask us anything before you pay a thing.</h2>
+    <p class="sub">Send us your questions and we’ll reply by text. If there’s something you want to see that isn’t on the site, ask.</p>
+  </div>
+  <div class="ghl" role="note" aria-label="Form slot"><b>GoHighLevel inquiry form goes here</b><span>The existing Rocky Road form, embedded as it is today. Not rebuilt in this prototype.</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="mark" href="#"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Rocky Road Doodles</b></a>
+  <nav aria-label="Footer"><a href="#">Current litters</a><a href="#">Moms &amp; Dads</a><a href="#">Puppy contract</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+</div></footer>
+<div class="proto">Prototype B for review. Not the live site. Photos, facts and review quotes are from rockyroaddoodles.com.</div>
+<a href="../" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(20,20,20,.86);color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:12px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; All six directions</a>
+</body>
+</html>

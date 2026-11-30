@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Prototypes: Story and Rationale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4F1; --surface:#FFFFFF; --ink:#1B1C1E; --muted:#5C5F64; --line:#E2DFD9; --link:#1F4FBF;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+a{color:var(--link)}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topbar .inner{max-width:880px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:880px;margin:28px auto 64px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:36px 40px}
+@media (max-width:640px){main{margin:0;border-radius:0;border-left:0;border-right:0;padding:24px 18px}}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+h2{font-size:24px;letter-spacing:-.015em;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+.checklist{list-style:none;padding-left:0}
+.checklist li{display:flex;gap:10px;align-items:flex-start}
+.checklist .box{width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;flex:none;margin-top:4px}
+.table-wrap{overflow-x:auto;margin:16px 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#FAF9F7;font-weight:600}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="inner">
+  <a class="btn primary" href="index.html">← Back to the six prototypes</a>
+  <a class="btn" href="story-and-rationale.pdf" target="_blank" rel="noopener">Open original PDF</a>
+</div></div>
+<main>
+<h1>Website prototypes: story and rationale</h1>
+<p>Nov 13, 2026 · @Brandon Ashworth</p>
+<p>Six rough home-page prototypes are ready for James&#x27;s review: three each for Rocky Road Doodles and Orchard Valley Doodles, with desktop and phone images. <a href="index.html">Open the six prototypes.</a></p>
+<ul>
+<li><strong>What this doc holds:</strong> for each brand, a persona, the story (buyer&#x27;s problem, Why candidates, proposition), look-and-feel notes, a rationale for each prototype and the owners&#x27; open questions. Then a claims check, a photo register, a build recommendation and sources.</li>
+<li><strong>Status:</strong> drafts for internal review. Nothing on the live sites changed, and nothing has gone to the client team. James decides how and when they see it.</li>
+<li><strong>Ground rules followed:</strong> brand photos only, real Rocky Road reviews quoted with name and month, no invented proof, the GoHighLevel forms left as slots, and location kept out of Orchard Valley&#x27;s headlines.</li>
+<li><strong>Next step:</strong> James picks one direction per brand, or mixes sections, and the owners answer the flagged questions.</li>
+</ul>
+<h2 id="rocky-road-doodles-persona">Rocky Road Doodles: persona</h2>
+<p>The likely buyer is a parent planning a family dog months ahead, often far from Utah, who fears a scam or a bad fit more than the price.</p>
+<p><strong>Known</strong> (from the site and its published Google reviews)</p>
+<ul>
+<li>Buyers come from across the country. Reviewers name Colorado, Massachusetts, Utah, Texas, Washington and New Jersey <a href="https://rockyroaddoodles.com/reviews" target="_blank" rel="noopener">(reviews page).</a></li>
+<li>Most out-of-state families use an optional in-cabin flight nanny, usually $895 to $1,295 or more, paid directly <a href="https://rockyroaddoodles.com/faq" target="_blank" rel="noopener">(FAQ).</a></li>
+<li>They research first. One reviewer compared breeds, then breeders, and worried about the distance from Massachusetts (Jamie, October 2026).</li>
+<li>Allergies come up often: a reviewer names them, the home page carries an allergy disclaimer, and the FAQ explains F1B coats.</li>
+<li>Temperament with children matters. One reviewer with four kids called it &quot;a top priority&quot; (Carrie, October 2026).</li>
+<li>Reviewers praise communication and transparency (Katie L., Karla R., Alicia M.), home raising and health testing (Karla R.), and an easy first week (Amanda B.).</li>
+<li>Prices run $2,750 to $10,000 or more, Munchkins $5,000 to $10,000 or more, with a $500 non-refundable waitlist deposit <a href="https://rockyroaddoodles.com/pricing" target="_blank" rel="noopener">(pricing).</a></li>
+</ul>
+<p><strong>Proposed</strong> (a hypothesis to test, not a finding)</p>
+<ul>
+<li>&quot;The careful planner&quot;: a parent in their 30s to 50s, kids at home or on the way, who has wanted a dog for a while.</li>
+<li>Finds breeders on Instagram and Google, then reads every review and FAQ before texting.</li>
+<li>Decides with a partner. Wants the truth more than a sales pitch, and wants help choosing size, energy and coat.</li>
+</ul>
+<p><strong>Missing</strong> (and where to get it)</p>
+<ul>
+<li>Real buyer data: home states, household, how they found Rocky Road, time from inquiry to deposit, and where people drop off. Source: the GoHighLevel CRM and the inquiry form answers.</li>
+<li>The questions and objections the sales team hears most by text. Source: the sales team.</li>
+<li>Share of repeat and referral buyers. Source: the CRM or the team.</li>
+</ul>
+<h2 id="rocky-road-doodles-story">Rocky Road Doodles: story</h2>
+<p><strong>The buyer&#x27;s problem:</strong> &quot;I want a gentle, healthy family dog, but I&#x27;m paying thousands for a puppy I can&#x27;t meet, from people I don&#x27;t know, and I&#x27;ve heard the scam stories.&quot;</p>
+<p><strong>Why candidates</strong> (unranked, built from the team&#x27;s own published words, for the owners to read out loud and pick from)</p>
+<div class="table-wrap"><table><thead><tr><th>Candidate Why</th><th>Built from</th></tr></thead><tbody>
+<tr><td>We believe a dog should grow up as part of a family, doted on in a home, never kenneled.</td><td>Guardian page (&quot;part of a family unit and in a loving home being doted on rather than being kenneled&quot;); FAQ on moms in guardian homes; home page (&quot;We do not use kennel facilities&quot;)</td></tr>
+<tr><td>We believe families deserve to see everything, parents, tests and terms, before they trust us with a deposit.</td><td>FAQ (DNA results on each dog&#x27;s card, &quot;Pending&quot; shown); FAQ deposit rules; Karla R. and Katie L. reviews (&quot;transparent&quot;)</td></tr>
+<tr><td>We exist to match each family with the dog that fits their life, not just the cutest photo.</td><td>Munchkin page (size, activity, &quot;say &#x27;no thank you&#x27; as many times as you want&quot;); sizes from Micro to Standard; Alicia M. review (&quot;select the puppy that best fit our family&quot;)</td></tr>
+<tr><td>We want a family&#x27;s first night with their puppy to feel easy, and every year after to feel right.</td><td>FAQ (swag bag, deworming, vet check, warranty); Amanda B. review (&quot;slept through the night since day one&quot;)</td></tr>
+</tbody></table></div>
+<p>Three test questions for the owners on each one: Read it out loud. Does this keep you up at night? Would you do this for free?</p>
+<p><strong>Proposition (one thought):</strong> The family dog you can trust before you ever meet her.</p>
+<p>Support points, one per prototype:</p>
+<ol>
+<li>Raised in family homes, never kenneled (Prototype A).</li>
+<li>Each parent&#x27;s DNA and health results on their own card, plus plain deposit rules and in-cabin travel (Prototype B).</li>
+<li>Honest help matching size, energy and coat to your home (Prototype C).</li>
+</ol>
+<h2 id="rocky-road-doodles-look-and-feel">Rocky Road Doodles: look and feel</h2>
+<p>Keep the warmth and the name story, drop the dated template: today&#x27;s site is Squarespace with a taupe header, Times New Roman, a two-row capitals menu and long breeder-first paragraphs.</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Direction</th><th>Why</th></tr></thead><tbody>
+<tr><td>Color</td><td>Rocky road palette: chocolate #2B1D16, marshmallow #FBF6EF, caramel or rust #9A4E1C for text accents, marshmallow pink #F4C9D0 as a surface (B)</td><td>Comes straight from the name: tri- color puppies piled together look like rocky road ice cream <a href="https://rockyroaddoodles.com/faq" target="_blank" rel="noopener">(FAQ).</a> Soft whites fit Pantone&#x27;s 2026 color, Cloud Dancer 11-4201 (Galerie, Dec 4, 2025).</td></tr>
+<tr><td>Type</td><td>A: Newsreader serif with Instrument Sans. B: DM Sans with DM Mono labels. C: Bricolage Grotesque with Nunito Sans</td><td>Large, expressive type is the branding tool that held up in 2026 (Graphic Design Junction, Aug 18, 2026). All free Google Fonts.</td></tr>
+<tr><td>Photography</td><td>Their own photos only. Lead with people and puppies at home, not studio shots alone</td><td>Real photography builds trust against generic AI images, the article&#x27;s top finding (Graphic Design Junction, Aug 18, 2026).</td></tr>
+<tr><td>Tone</td><td>Plain, warm, specific. Short sentences, &quot;we&quot; and &quot;you&quot;, facts with a source</td><td>Drops lines that can&#x27;t be proven today, such as &quot;industry leaders&quot; and &quot;pioneered the Ultra.&quot;</td></tr>
+<tr><td>Accessibility</td><td>Main text at 14:1 contrast or better, every other text color at 4.5:1 or better, 48-pixel tap targets, one- column phone layout</td><td>James asked for full accessibility testing on Oct 7. These are checked in the drafts, not yet tested with tools.</td></tr>
+</tbody></table></div>
+<p>Keep the existing script logo for now. It carries brand recognition, but it should be checked for legibility at phone size.</p>
+<h2 id="rocky-road-doodles-rationale-for-each-prototype">Rocky Road Doodles: rationale for each prototype</h2>
+<p>Each direction carries one support point of the proposition, so James can pick one or mix sections.</p>
+<h3>A. Raised in a home, not a kennel (point-of-view led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;Will this puppy be ready for a real family, or did it grow up in a facility?&quot;</li>
+<li><strong>Story:</strong> Rocky Road takes a stand the buyer already agrees with, then turns it toward them: &quot;your home is never their first one.&quot;</li>
+<li><strong>Motivation:</strong> Buyers picture a family dog. Seeing moms and puppies on real couches makes that picture feel safe.</li>
+<li><strong>Own evidence:</strong> Guardian page and FAQ (moms live with guardian families and retire in place); home page (&quot;We do not use kennel facilities&quot;); Karla R. review (&quot;raised in homes rather than kennels&quot;); FAQ potty, vet and swag-bag facts.</li>
+<li><strong>Public source:</strong> Owners are moving away from kennels for their own dogs too. APPA&#x27;s 2026 Dog Report says kennel use while traveling keeps declining (Jul 22, 2026).</li>
+<li><strong>Storytelling principle:</strong> Lead with a point of view the buyer shares, and make the payoff about their family, not the breeder.</li>
+<li><strong>Owners must confirm:</strong> permission to feature the women in the team photos; where litters are raised day to day, since the FAQ says moms come back to whelp; that &quot;our team helps you find the best fit&quot; matches how selection works.</li>
+</ul>
+<h3>B. See everything before you decide (tension led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;How do I know this isn&#x27;t a scam, and what am I really agreeing to?&quot;</li>
+<li><strong>Story:</strong> Name the fear out loud, then hand over the proof: parent cards, test names, deposit rules, the route home, the contract.</li>
+<li><strong>Motivation:</strong> A buyer about to send a $500 deposit to strangers needs to feel in control. Transparency gives them that.</li>
+<li><strong>Own evidence:</strong> FAQ (DNA panel, OFA and PennHIP checks, &quot;Pending&quot; shown, deposit and payment rules, in-cabin flight nanny, never cargo); a real OFA certificate from the Moms page; Katie L. and Karla R. reviews (&quot;transparent&quot;).</li>
+<li><strong>Public sources:</strong> Pet fraud is nearly 18 percent of online shopping scams reported to the BBB, which advises seeing a puppy in person or on live video (95.3 MNC, Nov 24, 2025). Online pet scams are still tricking buyers (Fox10, Jan 2, 2026).</li>
+<li><strong>Storytelling principle:</strong> The buyer&#x27;s problem is where the story starts. Saying it plainly earns the right to answer it.</li>
+<li><strong>Owners must confirm:</strong> comfort with naming scams and the BBB figure on the home page; that every parent&#x27;s card shows results as described; whether you offer live video calls before selection; current flight nanny prices and the contract link.</li>
+</ul>
+<h3>C. The right dog for your life (product-truth led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;There are so many sizes and mixes. Which one fits our home, our allergies and our energy?&quot;</li>
+<li><strong>Story:</strong> The real range, Micro to Standard plus Munchkin, Ultra and multigenerational, becomes help instead of a menu.</li>
+<li><strong>Motivation:</strong> A confused buyer stalls. A short fit-finder and honest coat notes move them to a conversation.</li>
+<li><strong>Own evidence:</strong> Munchkin page (15 to 25 pounds, 30 to 40 minutes of activity, longer waitlist, Petite Minis often shorter); home page (Micros about 10 to 20 pounds, allergy disclaimer); FAQ (F1B coats, multigen consistency); Jamie and Amanda B. reviews.</li>
+<li><strong>Public source:</strong> Bright, friendly palettes softened with neutrals and white space grew in 2026 (Graphic Design Junction, Aug 18, 2026).</li>
+<li><strong>Storytelling principle:</strong> Start with their life, not your size chart. The product&#x27;s truth only matters once it answers their question.</li>
+<li><strong>Owners must confirm:</strong> weight ranges for Petite Mini, Mini, Medium and Standard; which photos show confirmed Ultras and multigens (two are marked placeholder); the fit-finder&#x27;s matching rules; whether prices belong on the home page.</li>
+</ul>
+<h2 id="rocky-road-doodles-open-questions-for-the-owners">Rocky Road Doodles: open questions for the owners</h2>
+<p>None of these block a choice of direction, but each must be answered before anything goes live.</p>
+<ul class="checklist">
+<li><span class="box" aria-hidden="true"></span><span>Location: the home page says the Salt Lake City area, but the Current Litters page lists one litter as &quot;Cleveland, OH (East Coast).&quot; How should out-of-Utah litters be described?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Today&#x27;s site claims &quot;industry leaders,&quot; &quot;pioneered the Ultra&quot; and a &quot;longer lifespan than the traditional Bernese breed.&quot; Is there proof to keep them, or should they go? The prototypes leave them out.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Where are litters raised day to day? The FAQ says moms come back to whelp, while the home page says puppies are raised in family homes.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Do you offer live video calls or visits before selection day?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Do the people in the team photos agree to appear on the home page?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Adult weight ranges for Petite Mini, Mini, Medium and Standard.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Which gallery photos show confirmed Ultras and multigenerational puppies?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Should prices appear on the home page, or stay on the pricing page?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Current flight nanny price range, and which contract link to show.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Keep the AI chat widget on the new site?</span></li>
+</ul>
+<h2 id="orchard-valley-doodles-persona">Orchard Valley Doodles: persona</h2>
+<p>The likely buyer is an East Coast family ready for a big, gentle Bernese-type dog, more nervous about the first weeks at home than about the breed.</p>
+<p><strong>Known</strong> (from the site)</p>
+<ul>
+<li>Orchard Valley sells Standard and Mini multigenerational Bernedoodles and focuses on the Ultra Bernedoodle <a href="https://orchardvalleydoodles.com/about-our-program/" target="_blank" rel="noopener">(About).</a></li>
+<li>It serves families across the Northeast and the U.S., with delivery coordinated by flight nanny (home page and About).</li>
+<li>Buyers apply through an &quot;Apply for a puppy&quot; GoHighLevel form.</li>
+<li>The FAQ list shows what buyers ask: family fit, size, allergies, exercise, temperament, grooming, training, location, delivery and socializing, plus delivery to New York, Florida, the South and the West Coast <a href="https://orchardvalleydoodles.com/faqs/" target="_blank" rel="noopener">(FAQs).</a></li>
+<li>The site&#x27;s own photos show children with the dogs, a sign the brand already speaks to families with kids.</li>
+</ul>
+<p><strong>Proposed</strong> (a hypothesis to test)</p>
+<ul>
+<li>&quot;The family completer&quot;: parents with children at home, often a first big-breed dog, who want the Bernese look with a low-shedding coat.</li>
+<li>Worried about the transition: a crying puppy, kids, another pet, and whether they chose well.</li>
+<li>Responds to warmth and to a clear method more than to genetics language.</li>
+</ul>
+<p><strong>Missing</strong> (and where to get it)</p>
+<ul>
+<li>Any reviews or testimonials. None were found on the site, so the prototypes show none.</li>
+<li>Buyer data from the GoHighLevel CRM: home states, household, how they found Orchard Valley.</li>
+<li>Go-home age, price range (the Prices page was not reviewed in this pass) and litters per year. Source: the owners.</li>
+</ul>
+<h2 id="orchard-valley-doodles-story">Orchard Valley Doodles: story</h2>
+<p><strong>The buyer&#x27;s problem:</strong> &quot;We&#x27;re ready to complete our family with a big, gentle dog, but we&#x27;re nervous about the first weeks: the crying, the kids, the other pets, and whether we chose well.&quot;</p>
+<p><strong>Why candidates</strong> (unranked, from Orchard Valley&#x27;s own published words)</p>
+<div class="table-wrap"><table><thead><tr><th>Candidate Why</th><th>Built from</th></tr></thead><tbody>
+<tr><td>We believe a family isn&#x27;t whole until everyone is home, and we raise each puppy to be ready to join one.</td><td>Home page (&quot;Making your family whole, one bernedoodle puppy at a time&quot;); Training Protocols (&quot;makes the transition into your home easier on the puppy and easier for you&quot;)</td></tr>
+<tr><td>We believe the first weeks of a puppy&#x27;s life shape the companion it becomes.</td><td>Training Protocols (&quot;How a puppy is raised and trained during the first weeks of its life makes a huge difference&quot;); its socialization and desensitization sections</td></tr>
+<tr><td>We believe people should feel safe to a puppy from the day it is born.</td><td>Training Protocols (&quot;held and stroked at least twice daily from the day they are born to help teach them that people are safe&quot;); daily handling by adults and children</td></tr>
+<tr><td>We grow the Ultra Bernedoodle patiently, pairing by pairing, so families get more of the Bernese they love.</td><td>About page (Ultra definition; &quot;nearly a decade&quot; of testing, pedigree review and pairings; &quot;central focus is creating the best bloodlines possible&quot;)</td></tr>
+</tbody></table></div>
+<p>Same three test questions for the owners: Read it out loud. Does this keep you up at night? Would you do this for free?</p>
+<p><strong>Proposition (one thought):</strong> A Bernedoodle raised to fit into your family from its very first day.</p>
+<p>Support points, one per prototype:</p>
+<ol>
+<li>Your family&#x27;s story, with the puppy as the missing piece (Prototype A).</li>
+<li>A patient, deliberate Ultra program, like an orchard (Prototype B).</li>
+<li>A daily raising method that prepares puppies for real homes (Prototype C).</li>
+</ol>
+<h2 id="orchard-valley-doodles-look-and-feel">Orchard Valley Doodles: look and feel</h2>
+<p>Keep the copper, the leaf and the customer-first headline; replace the gray bands, slate capitals and scroll animations that leave blank areas on phones.</p>
+<div class="table-wrap"><table><thead><tr><th>Element</th><th>Direction</th><th>Why</th></tr></thead><tbody>
+<tr><td>Color</td><td>A: blush #F8EDE7, cream, copper #A0522D, slate #3D4A52. B: orchard green #2F4A3A, parchment #F3EEE3, copper on green as decoration only. C: sky #E3F1F4, navy #1E3A4C, coral #E07A5F for shapes, darker coral #B5482F for text</td><td>Copper and a leaf are already the brand. Blue stayed the most trusted color in 2026 and orange settled into a supporting accent (Graphic Design Junction, Aug 18, 2026), which is how C uses navy and coral.</td></tr>
+<tr><td>Type</td><td>A: Lora with Lato and one script line, echoing today&#x27;s script accents. B: Cormorant Garamond with Montserrat small capitals. C: Figtree throughout</td><td>Expressive type carries the brand (Graphic Design Junction, Aug 18, 2026). Free Google Fonts.</td></tr>
+<tr><td>Photography</td><td>Their own photos: children with dogs (with permission), hands holding newborns, autumn puppy portraits</td><td>Real photography beats generic imagery for trust (same source). Two handling photos appear to show goldendoodles and are left out of a Bernedoodle site.</td></tr>
+<tr><td>Tone</td><td>Warm and reassuring, specific about method. No &quot;team of genetics experts&quot; until people or credentials can be named</td><td>Keeps every genetics line to what the About page states.</td></tr>
+<tr><td>Location</td><td>Kept out of the headline area on all three; the footer holds a marked slot</td><td>Ohio, Northeast or East Coast is still unsettled.</td></tr>
+<tr><td>Accessibility</td><td>Contrast checked on every text pair, 48-pixel tap targets, no scroll animations</td><td>Today&#x27;s animations leave areas blank until you scroll, which looks broken on phones and in screenshots.</td></tr>
+</tbody></table></div>
+<h2 id="orchard-valley-doodles-rationale-for-each-prototype">Orchard Valley Doodles: rationale for each prototype</h2>
+<p>All three keep location out of the headline area and show no health-testing detail and no testimonials, as the brief asked.</p>
+<h3>A. Making your family whole (story led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;Will this dog really belong in our family?&quot;</li>
+<li><strong>Story:</strong> The buyer&#x27;s family story in four chapters: before, the wait, homecoming, whole. Orchard Valley plays the middle two; the last chapter is a real family&#x27;s story, left as a marked placeholder until one is shared with permission.</li>
+<li><strong>Motivation:</strong> The decision is emotional. It is about completing a family, not about specs.</li>
+<li><strong>Own evidence:</strong> Today&#x27;s headline, already customer-first; Training Protocols (held from birth, daily handling, new experiences each day); coordinated flight nanny delivery; the Ultra definition with &quot;tend to.&quot;</li>
+<li><strong>Public source:</strong> &quot;Authenticity often builds more trust than technical perfection&quot; (Graphic Design Junction, Aug 18, 2026), which is why the hero is a real family photo, not a styled shot.</li>
+<li><strong>Storytelling principle:</strong> It&#x27;s not about you. The buyer&#x27;s family is the hero and the breeder is the guide.</li>
+<li><strong>Owners must confirm:</strong> written permission to feature the boy in the hero; a real family willing to tell chapter four; whether the adult dog in the Ultra section is an Ultra; footer location wording.</li>
+</ul>
+<h3>B. Nearly a decade in the making (product-truth led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;Is this a serious program, and why choose an Ultra?&quot;</li>
+<li><strong>Story:</strong> The orchard in the name becomes the proof: roots (the parents), branches (the pairings), fruit (the puppies). Patience signals quality.</li>
+<li><strong>Motivation:</strong> Families paying for a premium dog want to see a deliberate program, not luck.</li>
+<li><strong>Own evidence:</strong> About page (Ultra definition; &quot;nearly a decade&quot; of genetic testing, pedigree review and selective pairings; ties with co-breeders Rocky Road in Utah and Namaste in Texas); Dams and Sires pages.</li>
+<li><strong>Public source:</strong> Large, expressive type as the branding tool that held up in 2026 (Graphic Design Junction, Aug 18, 2026).</li>
+<li><strong>Storytelling principle:</strong> Let the product&#x27;s truth carry the story, and hold one metaphor all the way through.</li>
+<li><strong>Change from James&#x27;s seed:</strong> &quot;A decade in the making&quot; became &quot;Nearly a decade in the making&quot; to match what the About page states.</li>
+<li><strong>Owners must confirm:</strong> whether &quot;nearly a decade&quot; describes Orchard Valley or the wider program, and whether to keep it; whether to name the co-breeders on the home page; dam names.</li>
+</ul>
+<h3>C. Getting ready for your home since day one (tension led)</h3>
+<ul>
+<li><strong>Problem it answers:</strong> &quot;What if the first weeks are chaos: crying, fear, the kids, the other pets?&quot;</li>
+<li><strong>Story:</strong> Name three worries out loud, answer each with a real protocol, then show the method week by week.</li>
+<li><strong>Motivation:</strong> Lower the fear of the transition by showing a method, not a promise.</li>
+<li><strong>Own evidence:</strong> Training Protocols (born deaf and blind for two weeks; held and stroked at least twice daily from birth; new rooms, yard, toys, sounds, flooring and food dishes each day after week two; handled by adults and children; socialized with fully vaccinated animals); the FAQ question list.</li>
+<li><strong>Public source:</strong> Blue stayed the most trusted color and orange became a supporting accent (Graphic Design Junction, Aug 18, 2026).</li>
+<li><strong>Storytelling principle:</strong> The problem statement is the opening. Each worry gets one concrete answer.</li>
+<li><strong>Change from James&#x27;s seed:</strong> &quot;Ready for home on day one&quot; became &quot;Getting ready for your home since day one.&quot; Readiness can&#x27;t be promised, and the new line avoids echoing Rocky Road A (&quot;Raised in a home&quot;).</li>
+<li><strong>Owners must confirm:</strong> go-home age; written permission for the child photo; that the protocols page still matches daily practice.</li>
+</ul>
+<h2 id="orchard-valley-doodles-open-questions-for-the-owners">Orchard Valley Doodles: open questions for the owners</h2>
+<ul class="checklist">
+<li><span class="box" aria-hidden="true"></span><span>Location wording: Ohio, the Northeast or the East Coast? All three drafts keep it out of the headline and hold a slot in the footer.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Go-home age for Orchard Valley puppies.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Health testing: what proof is in hand (results per dog, certificates)? Until then, no health-testing section.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Testimonials: are there real reviews we may quote, with the family&#x27;s permission?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Keep, reword or drop &quot;team of genetics experts&quot; and &quot;nearly a decade&quot;?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Do the Canine Concepts puppy contract terms (warranty to age one, vet visit within 36 hours) apply to Orchard Valley puppies?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Written permission for the children and families in the photos.</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Some handling photos appear to show goldendoodles. Remove them from a Bernedoodle site?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Show prices on the home page, or keep them on the Prices page?</span></li>
+<li><span class="box" aria-hidden="true"></span><span>Name the co-breeders (Rocky Road and Namaste) on the home page?</span></li>
+</ul>
+<h2 id="claims-check">Claims check</h2>
+<p>Every proof line in the six drafts traces to the brands&#x27; own pages or a dated public source; seven lines still need an owner&#x27;s OK and three were left out.</p>
+<div class="table-wrap"><table><thead><tr><th>Claim as used</th><th>Where</th><th>Source</th><th>Status</th></tr></thead><tbody>
+<tr><td>“We do not use kennel facilities”</td><td>RR A</td><td>RR home page</td><td>Sourced</td></tr>
+<tr><td>Moms live with guardian families and retire in place</td><td>RR A</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Puppies grow up in family homes around Salt Lake City</td><td>RR A</td><td>RR home page; FAQ says moms come back to whelp</td><td>Owner to confirm</td></tr>
+<tr><td>Litter or turf training from about three weeks</td><td>RR A</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Dewormed five times; first shots and vet check at 6 to 8 weeks</td><td>RR A</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Swag bag contents</td><td>RR A, B</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>$500 waitlist deposit holds your place, rolls over, works with partner programs, non- refundable</td><td>RR A, B</td><td>RR FAQ and pricing page</td><td>Sourced</td></tr>
+<tr><td>Families choose at 6 to 7 weeks, in deposit order</td><td>RR A, B</td><td>RR home page</td><td>Sourced</td></tr>
+<tr><td>In-cabin flight nanny, never cargo, usually $895 to $1,295 or more</td><td>RR A, B</td><td>RR FAQ; price may have changed</td><td>Owner to confirm</td></tr>
+<tr><td>Each parent’s DNA results listed on their own card</td><td>RR B</td><td>RR FAQ: most parents tested, a few via their parents’ tests</td><td>Owner to confirm</td></tr>
+<tr><td>Never pair two merles; no CDPA carriers bred</td><td>RR B</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Health warranty to age one, subject to the contract; vet visit within 36 hours</td><td>RR B</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Down payment $1,500 or $3,000, refunded if anything happens to the puppy</td><td>RR B</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>Pet fraud is nearly 18 percent of online shopping scams reported to the BBB</td><td>RR B</td><td><a href="https://www.953mnc.com/2025/11/24/bbb-warns-of-surge-in-online-pet-scams" target="_blank" rel="noopener">95.3 MNC, Nov 24, 2025</a></td><td>Public source</td></tr>
+<tr><td>Micros about 10 to 20 pounds</td><td>RR C</td><td>RR home page</td><td>Sourced</td></tr>
+<tr><td>Munchkins 15 to 25 pounds, 30 to 40 minutes of activity, longer waitlists; Petite Minis often shorter</td><td>RR C</td><td>RR Munchkin page</td><td>Sourced</td></tr>
+<tr><td>F1B coats usually low to non- shedding, can suit mild allergies</td><td>RR C</td><td>RR FAQ</td><td>Sourced</td></tr>
+<tr><td>“No dog is guaranteed to be allergy-safe”</td><td>RR C</td><td>RR home page</td><td>Sourced</td></tr>
+<tr><td>Same allergy line, added as a recommendation</td><td>OV A, B</td><td>Borrowed from Rocky Road’s wording</td><td>Owner to confirm</td></tr>
+<tr><td>Weight ranges for Petite Mini, Mini, Medium and Standard</td><td>RR C</td><td>Not found; marked in the draft</td><td>Owner to confirm</td></tr>
+<tr><td>Quotes from Karla R., Carrie, Alicia M., Amanda B., Katie L. and Jamie</td><td>RR A, B, C</td><td>Google reviews shown on the RR reviews page, Oct to Nov 2026</td><td>Sourced</td></tr>
+<tr><td>“Industry leaders,” “pioneered the Ultra,” “longer lifespan”</td><td>None</td><td>No proof found</td><td>Left out</td></tr>
+<tr><td>Held and stroked at least twice a day from birth</td><td>OV A, C</td><td>OV Training Protocols</td><td>Sourced</td></tr>
+<tr><td>Something new each day after week two: rooms, yard, toys, sounds, floors, dishes</td><td>OV A, C</td><td>OV Training Protocols</td><td>Sourced</td></tr>
+<tr><td>Handled daily by adults and children; socialized with fully vaccinated animals</td><td>OV A, C</td><td>OV Training Protocols</td><td>Sourced</td></tr>
+<tr><td>Delivery coordinated by flight nanny</td><td>OV A, C</td><td>OV home page and About</td><td>Sourced</td></tr>
+<tr><td>Ultra definition; Ultras “tend to” inherit Bernese structure, temperament and straighter coat</td><td>OV A, B</td><td>OV About page</td><td>Sourced</td></tr>
+<tr><td>Nearly a decade of genetic testing, pedigree review and pairings</td><td>OV B</td><td>OV About page</td><td>Owner to confirm</td></tr>
+<tr><td>Co-breeders Rocky Road (Utah) and Namaste (Texas)</td><td>OV B</td><td>OV About page; home page use needs an OK</td><td>Owner to confirm</td></tr>
+<tr><td>“Team of genetics experts”</td><td>None</td><td>OV About page; no names or credentials</td><td>Left out</td></tr>
+<tr><td>Health-testing details and testimonials</td><td>None</td><td>Brief: only with proof in hand</td><td>Left out</td></tr>
+</tbody></table></div>
+<h2 id="photos-and-rights">Photos and rights</h2>
+<p>Every photo in the drafts comes from the brand&#x27;s own public website; none is AI-made, and stand-ins are labeled &quot;Placeholder.&quot;</p>
+<div class="table-wrap"><table><thead><tr><th>Photos</th><th>Source</th><th>Used in</th><th>Note</th></tr></thead><tbody>
+<tr><td>Team members with puppies at home (living room, bed with nursing mom)</td><td>rockyroaddoodles.com</td><td>RR A</td><td>People shown: confirm they agree to appear</td></tr>
+<tr><td>Puppies, litters, Munchkins, adult dogs</td><td>rockyroaddoodles.com</td><td>RR A, B, C</td><td>Two photos in C are marked placeholder until confirmed as Ultra and multigenerational</td></tr>
+<tr><td>OFA certificate of a mom</td><td>Rocky Road Moms page</td><td>RR B</td><td>Owner name hidden in the capture; confirm it may be shown</td></tr>
+<tr><td>Boy hugging a dog; child lying with a dog</td><td>orchardvalleydoodles.com</td><td>OV A, OV C</td><td>Children: get written permission from the parents</td></tr>
+<tr><td>Hands holding newborns</td><td>orchardvalleydoodles.com</td><td>OV A, OV C</td><td>Hands only</td></tr>
+<tr><td>Puppy portraits, adult dogs</td><td>orchardvalleydoodles.com</td><td>OV A, B, C</td><td>Confirm dam names and whether the adults shown are Ultras</td></tr>
+<tr><td>Family in a field; two handling photos</td><td>orchardvalleydoodles.com</td><td>Not used</td><td>Unknown people; the handling photos appear to show goldendoodles</td></tr>
+</tbody></table></div>
+<p>The photos were captured from the live pages at screen size, about 760 to 1,570 pixels wide. For the real build, ask the owners for the original files.</p>
+<h2 id="theme-and-page-builder-recommendation">Theme and page builder recommendation</h2>
+<p>Build both sites on WordPress with Elementor: one shared set of reusable sections, styled separately for each brand.</p>
+<ul>
+<li><strong>Why Elementor:</strong> Orchard Valley already runs WordPress 7.1.4 with Elementor, and James asked for Elementor components the owners can blog with. One skill set covers both sites.</li>
+<li><strong>Theme:</strong> Hello Elementor, Elementor&#x27;s own minimal theme, with Elementor Pro&#x27;s Theme Builder for the header, footer, blog post and blog archive templates.</li>
+<li><strong>Brand styling:</strong> each site&#x27;s colors and fonts set once as global styles, using the palettes in the look-and-feel sections.</li>
+<li><strong>Reusable sections:</strong> hero, review band, three-step &quot;how it works,&quot; FAQ, parent card, photo strip, and a form block that embeds the existing GoHighLevel form untouched. Each prototype is already built from these parts.</li>
+<li><strong>Phone and accessibility:</strong> set the phone layout for every section; check heading order, alt text, focus states and contrast with an automated checker such as axe or WAVE, plus a keyboard-only pass. This covers James&#x27;s Oct 7 request for full accessibility testing.</li>
+<li><strong>Speed:</strong> keep entrance animations off (they cause today&#x27;s blank areas on Orchard Valley), compress images and use at most two font families per site.</li>
+<li><strong>Rocky Road&#x27;s move from Squarespace:</strong> list every current page address, map each to its new WordPress address, and set permanent (301) redirects, for example /faq, /reviews, /pricing, /guardian-program and /munchkin-bernedoodles. This keeps search rankings and shared links working.</li>
+<li><strong>Hosting:</strong> still open. Any managed WordPress host with a staging site fits this plan, so changes can be reviewed before they go live.</li>
+</ul>
+<p>Before any build starts, Julie asked on Nov 10 for a look-back at past site changes. That should go to her first, through James.</p>
+<h2 id="sources">Sources</h2>
+<p><strong>Dated public sources</strong></p>
+<ul>
+<li><a href="https://www.953mnc.com/2025/11/24/bbb-warns-of-surge-in-online-pet-scams" target="_blank" rel="noopener">BBB warns of surge in online pet scams,</a> 95.3 MNC, Nov 24, 2025. Pet fraud is nearly 18 percent of online shopping scams; advice to see a puppy in person or on live video.</li>
+<li><a href="https://www.fox10tv.com/2026/01/02/online-pet-scams-are-still-tricking-buyers/" target="_blank" rel="noopener">Online pet scams are still tricking buyers,</a> Fox10, Jan 2, 2026.</li>
+<li><a href="https://galeriemagazine.com/pantone-announces-cloud-dancer-color-of-the-year-2026/" target="_blank" rel="noopener">Pantone announces Cloud Dancer color of the year 2026,</a> Galerie, Dec 4, 2025.</li>
+<li><a href="https://graphicdesignjunction.com/2026/08/did-the-2026-web-design-trends-predictions-come-true/" target="_blank" rel="noopener">Did the 2026 web design trends predictions come true?,</a> Graphic Design Junction, Aug 18, 2026. The author&#x27;s own assessment, so treat it as informed opinion.</li>
+<li><a href="https://americanpetproducts.org/news/americas-dog-owners-are-becoming-smarter-spenders" target="_blank" rel="noopener">America&#x27;s dog owners are becoming smarter spenders,</a> APPA, Jul 22, 2026. 71 million U.S. dog households in 2025; kennel use while traveling keeps declining.</li>
+</ul>
+<p><strong>Brand pages read on Nov 13, 2026</strong></p>
+<ul>
+<li>Rocky Road: <a href="https://rockyroaddoodles.com/" target="_blank" rel="noopener">home,</a> <a href="https://rockyroaddoodles.com/faq" target="_blank" rel="noopener">FAQ,</a> <a href="https://rockyroaddoodles.com/reviews" target="_blank" rel="noopener">reviews,</a> <a href="https://rockyroaddoodles.com/guardian-program" target="_blank" rel="noopener">guardian program,</a> <a href="https://rockyroaddoodles.com/pricing" target="_blank" rel="noopener">pricing,</a> <a href="https://rockyroaddoodles.com/munchkin-bernedoodles" target="_blank" rel="noopener">Munchkin Bernedoodles.</a></li>
+<li>Orchard Valley: <a href="https://orchardvalleydoodles.com/" target="_blank" rel="noopener">home,</a> <a href="https://orchardvalleydoodles.com/about-our-program/" target="_blank" rel="noopener">About our program,</a> <a href="https://orchardvalleydoodles.com/training-protocols/" target="_blank" rel="noopener">Training protocols,</a> <a href="https://orchardvalleydoodles.com/faqs/" target="_blank" rel="noopener">FAQs.</a></li>
+</ul>
+</main>
+</body>
+</html>

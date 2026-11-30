@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Doodle Site Prototypes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F4F1; --surface:#FFFFFF; --surface-2:#EFEDE8; --ink:#1B1C1E; --muted:#5C5F64; --line:#E2DFD9;
+  --link:#1F4FBF; --rr:#7A3E1A; --rr-soft:#F5E9E0; --ov:#2F4A3A; --ov-soft:#E5EEE7; --flag:#FFF1C9; --flag-ink:#5B4300;
+  --shadow:0 1px 2px rgba(20,20,20,.06),0 10px 30px rgba(20,20,20,.07);
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131415; --surface:#1C1D1F; --surface-2:#242628; --ink:#ECECEA; --muted:#A4A7AC; --line:#303235;
+    --link:#8FB0FF; --rr:#E6A47C; --rr-soft:#2C221C; --ov:#9CC4A8; --ov-soft:#1E2A22; --flag:#3A3216; --flag-ink:#F3DE9A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131415; --surface:#1C1D1F; --surface-2:#242628; --ink:#ECECEA; --muted:#A4A7AC; --line:#303235;
+  --link:#8FB0FF; --rr:#E6A47C; --rr-soft:#2C221C; --ov:#9CC4A8; --ov-soft:#1E2A22; --flag:#3A3216; --flag-ink:#F3DE9A;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:var(--link)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+@media (min-width:700px){.wrap{padding-left:max(32px, env(safe-area-inset-left, 0px));padding-right:max(32px, env(safe-area-inset-right, 0px))}}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+header.top{padding:48px 0 28px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 14px;font-weight:650}
+.lede{font-size:18px;color:var(--muted);max-width:44em;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.fact b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.flag{background:var(--flag);color:var(--flag-ink);border-radius:5px;padding:0 5px;font-weight:600}
+
+section.brand{padding:44px 0 12px}
+.brand-head{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:end;border-top:1px solid var(--line);padding-top:28px}
+.brand-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:6px 0 0;line-height:1.1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.story{display:grid;gap:10px}
+.story p{margin:0;font-size:15.5px}
+.story p span{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card .shot{display:block;background:var(--surface-2);aspect-ratio:16/9;overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card .shot:hover img{transform:scale(1.02)}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.letter{font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.04em;padding:4px 8px;border-radius:6px}
+.rr .letter{background:var(--rr-soft);color:var(--rr)}
+.ov .letter{background:var(--ov-soft);color:var(--ov)}
+.card h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 11px;color:var(--ink);min-height:38px;display:inline-flex;align-items:center}
+.links a.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--muted);font-weight:400}
+details[open] summary::after{content:"–"}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+details li{margin:4px 0}
+
+section.rec{padding:48px 0 20px}
+.rec-box{border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px}
+.rec-box h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:6px 0 0;line-height:1.15}
+.rec-box ul{margin:0;padding-left:18px}
+.rec-box li{margin:6px 0}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .cards{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .brand-head,.rec-box{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:640px){
+  header.top{padding-top:28px}
+  .lede{font-size:16.5px}
+  .cards{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="mono">Website refresh · rough drafts · Nov 13, 2026</div>
+  <h1>Six directions for Rocky Road and Orchard Valley</h1>
+  <p class="lede">Three home-page directions per brand, each built from that brand’s own photos, facts and reviews. Every one is a working page: open it on your phone and your computer. Nothing on the live sites has changed.</p>
+  <div class="actions">
+    <a class="btn" href="story-and-rationale.html" target="_blank" rel="noopener">Story, personas and rationale</a>
+    <a class="btn ghost" href="#rr">Rocky Road</a>
+    <a class="btn ghost" href="#ov">Orchard Valley</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Brand photos only</b>Taken from each brand’s public site. No AI dogs, stand-ins labeled “Placeholder.”</div>
+    <div class="fact"><b>Real reviews, credited</b>Rocky Road quotes are its own published Google reviews, with name and month.</div>
+    <div class="fact"><b>Forms left as slots</b>The existing GoHighLevel forms drop in as they are.</div>
+    <div class="fact"><b>Owner checks marked</b>Facts the owners must confirm show in <span class="flag">yellow</span>.</div>
+  </div>
+</div></header>
+
+<main>
+<section class="brand rr" id="rr"><div class="wrap">
+  <div class="brand-head">
+    <div><div class="mono">rockyroaddoodles.com · Squarespace today</div><h2><span class="dot" style="background:var(--rr)"></span>Rocky Road Doodles</h2></div>
+    <div class="story">
+      <p><span>Buyer’s problem</span>“I want a gentle, healthy family dog, but I’m paying thousands for a puppy I can’t meet, from people I don’t know.”</p>
+      <p><span>Proposition</span>The family dog you can trust before you ever meet her.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <a class="shot" href="p/rr-a.html" aria-label="Open Rocky Road prototype A"><img src="shots/rr-a-board.jpg" alt="Desktop and phone views of Rocky Road prototype A: Raised in a home, not a kennel"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">A · Point of view</span></div>
+        <h3>Raised in a home, not a kennel.</h3>
+        <p>Takes Rocky Road’s stand on guardian homes and turns it toward the buyer: your home is never their first one.</p>
+        <div class="links"><a class="primary" href="p/rr-a.html">Open prototype</a><a href="shots/rr-a-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/rr-a-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>The women in the team photos agree to appear.</li><li>Where litters are raised day to day.</li><li>“Our team helps you find the best fit” matches how selection works.</li></ul></details>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="p/rr-b.html" aria-label="Open Rocky Road prototype B"><img src="shots/rr-b-board.jpg" alt="Desktop and phone views of Rocky Road prototype B: See everything before you decide" loading="lazy"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">B · Tension</span></div>
+        <h3>See everything before you decide.</h3>
+        <p>Names the scam fear out loud, then shows the proof: parent cards, test names, deposit rules, in-cabin travel, the contract.</p>
+        <div class="links"><a class="primary" href="p/rr-b.html">Open prototype</a><a href="shots/rr-b-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/rr-b-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>Comfortable naming scams and the BBB figure on the home page.</li><li>Every parent card shows results as described.</li><li>Live video calls before selection: yes or no.</li></ul></details>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="p/rr-c.html" aria-label="Open Rocky Road prototype C"><img src="shots/rr-c-board.jpg" alt="Desktop and phone views of Rocky Road prototype C: The right dog for your life" loading="lazy"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">C · Product truth</span></div>
+        <h3>The right dog for your life.</h3>
+        <p>Turns the range, Micro to Standard plus Munchkin and Ultra, into help choosing size, energy and coat.</p>
+        <div class="links"><a class="primary" href="p/rr-c.html">Open prototype</a><a href="shots/rr-c-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/rr-c-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>Weight ranges for Petite Mini, Mini, Medium and Standard.</li><li>Which photos show confirmed Ultras and multigens.</li><li>The fit-finder’s matching rules.</li></ul></details>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="brand ov" id="ov"><div class="wrap">
+  <div class="brand-head">
+    <div><div class="mono">orchardvalleydoodles.com · WordPress and Elementor today</div><h2><span class="dot" style="background:var(--ov)"></span>Orchard Valley Doodles</h2></div>
+    <div class="story">
+      <p><span>Buyer’s problem</span>“We’re ready to complete our family with a big, gentle dog, but we’re nervous about the first weeks at home.”</p>
+      <p><span>Proposition</span>A Bernedoodle raised to fit into your family from its very first day.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <a class="shot" href="p/ov-a.html" aria-label="Open Orchard Valley prototype A"><img src="shots/ov-a-board.jpg" alt="Desktop and phone views of Orchard Valley prototype A: Making your family whole" loading="lazy"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">A · Story</span></div>
+        <h3>Making your family whole.</h3>
+        <p>Tells the buyer’s family story in four chapters. Orchard Valley plays the middle two; a real family tells the last.</p>
+        <div class="links"><a class="primary" href="p/ov-a.html">Open prototype</a><a href="shots/ov-a-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/ov-a-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>Written permission to feature the boy in the hero photo.</li><li>A real family willing to share chapter four.</li><li>Location wording for the footer.</li></ul></details>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="p/ov-b.html" aria-label="Open Orchard Valley prototype B"><img src="shots/ov-b-board.jpg" alt="Desktop and phone views of Orchard Valley prototype B: Nearly a decade in the making" loading="lazy"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">B · Product truth</span></div>
+        <h3>Nearly a decade in the making.</h3>
+        <p>The orchard in the name becomes the proof: parents as roots, pairings as branches, puppies as the fruit.</p>
+        <div class="links"><a class="primary" href="p/ov-b.html">Open prototype</a><a href="shots/ov-b-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/ov-b-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>Whether “nearly a decade” describes Orchard Valley or the wider program.</li><li>Naming the co-breeders on the home page.</li><li>Dam names for the parent photos.</li></ul></details>
+      </div>
+    </article>
+    <article class="card">
+      <a class="shot" href="p/ov-c.html" aria-label="Open Orchard Valley prototype C"><img src="shots/ov-c-board.jpg" alt="Desktop and phone views of Orchard Valley prototype C: Getting ready for your home since day one" loading="lazy"></a>
+      <div class="body">
+        <div class="tagrow"><span class="letter">C · Tension</span></div>
+        <h3>Getting ready for your home since day one.</h3>
+        <p>Names three first-week worries and answers each with a real raising protocol, then shows the method week by week.</p>
+        <div class="links"><a class="primary" href="p/ov-c.html">Open prototype</a><a href="shots/ov-c-desktop.jpg" target="_blank" rel="noopener">Desktop image</a><a href="shots/ov-c-phone.jpg" target="_blank" rel="noopener">Phone image</a></div>
+        <details><summary>Owners must confirm</summary><ul><li>Go-home age.</li><li>Written permission for the child photo.</li><li>The protocols page still matches daily practice.</li></ul></details>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="rec"><div class="wrap">
+  <div class="rec-box">
+    <div><div class="mono">Build recommendation</div><h2>WordPress with Elementor, one shared kit of sections</h2></div>
+    <ul>
+      <li>Orchard Valley already runs WordPress and Elementor, and Elementor lets the owners blog and edit sections themselves.</li>
+      <li>Each prototype is made of reusable parts: hero, review band, steps, FAQ, parent card and a slot for the existing GoHighLevel form.</li>
+      <li>Rocky Road’s move from Squarespace needs permanent redirects for every current page address.</li>
+      <li>Full reasoning, the claims check and the owner questions are in the <a href="story-and-rationale.html" target="_blank" rel="noopener">story and rationale doc</a>.</li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Rough prototypes for internal review. Not the live sites.</span>
+  <span>Prepared Nov 13, 2026</span>
+</div></footer>
+
+</body></html>

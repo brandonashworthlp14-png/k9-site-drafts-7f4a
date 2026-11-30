@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocky Road Doodles · Prototype C · The right dog for your life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A211C; --bg:#FFF9F2; --card:#FFFFFF; --sun:#F2B544; --sun-soft:#FCE9C2;
+  --munch:#B4446C; --munch-soft:#F8E3EA; --multi:#1F7A74; --multi-soft:#DDF0EE; --ultra:#5A3A26; --ultra-soft:#EFE4DC;
+  --muted:#6A5C53; --line:#EDE1D3;
+  --display:"Bricolage Grotesque", system-ui, sans-serif; --sans:"Nunito Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-left))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:12px;background:conic-gradient(var(--ultra) 0 33%, var(--sun) 0 66%, var(--munch) 0);display:block;transform:rotate(-12deg)}
+nav{display:flex;gap:6px;font-weight:700;font-size:15px}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px}
+nav a:hover{background:var(--sun-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:16px;border:2px solid var(--ink)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.menu{display:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--ink);background:transparent;align-items:center;justify-content:center}
+.menu i{display:block;width:18px;height:2px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--sun-soft)}
+
+.hero{overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:80px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,6vw,86px);line-height:.95;letter-spacing:-.045em;margin:18px 0 22px}
+h1 u{text-decoration:none;background:var(--sun);border-radius:18px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{font-size:20px;line-height:1.55;color:#43362e;margin:0 0 30px;max-width:31em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.chip.m{border-color:var(--munch);color:var(--munch)} .chip.u{border-color:var(--ultra);color:var(--ultra)} .chip.g{border-color:var(--multi);color:var(--multi)}
+.bento{position:relative;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:600px}
+.bento::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--sun);right:-60px;top:-30px;z-index:-1}
+.tile{border-radius:28px;overflow:hidden;position:relative;background:var(--card)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.a{grid-row:1/3}
+.tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.3;font-weight:700;max-width:calc(100% - 28px)}
+.tag small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+.tag .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+section.finder .wrap{padding-top:40px;padding-bottom:96px}
+.fbox{background:var(--ink);color:#fff;border-radius:36px;padding:48px;display:grid;grid-template-columns:1.25fr 1fr;gap:44px}
+.fbox h2{color:#fff}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-.035em;margin:12px 0 16px}
+.q{margin-top:22px}
+.q b{display:block;font-size:15px;margin-bottom:10px;color:#F3E6D8}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid #5a4b42;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;color:#fff;background:transparent}
+.opt.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.result{background:var(--card);color:var(--ink);border-radius:26px;padding:30px;align-self:start}
+.result .k{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.result h3{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin:8px 0 16px}
+.result ul{margin:0 0 20px;padding-left:20px}
+.result li{margin:6px 0}
+.concept{font-size:12.5px;color:#cdbdb0;margin-top:18px}
+
+section.sizes{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.sizes .wrap{padding-top:96px;padding-bottom:96px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end;margin-top:44px}
+.sz{text-align:center}
+.sz .ball{width:calc(var(--s) * 1px);height:calc(var(--s) * 1px);margin:0 auto 18px;border-radius:50%;background:var(--sun-soft);border:3px solid var(--sun)}
+.sz h3{font-family:var(--display);font-weight:800;font-size:22px;margin:0;letter-spacing:-.02em}
+.sz p{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.sz p b{color:var(--ink)}
+.note{margin-top:34px;font-size:14px;color:var(--muted);text-align:center}
+mark.confirm{background:#FFF1C9;color:#5b4300;border-radius:6px;padding:1px 6px;font-size:.85em;font-weight:700}
+
+section.programs .wrap{padding-top:96px;padding-bottom:96px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.prog{background:var(--card);border-radius:30px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
+.prog .ph{position:relative;aspect-ratio:4/3}
+.prog .ph img{width:100%;height:100%;object-fit:cover}
+.ph .placeholder{position:absolute;inset:auto 12px 12px 12px;background:rgba(42,33,28,.86);color:#fff;font-size:12.5px;font-weight:700;border-radius:12px;padding:8px 10px;border:1.5px dashed #fff}
+.prog .body{padding:26px 26px 30px;flex:1}
+.prog .name{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff;border-radius:999px;padding:6px 12px}
+.prog h3{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.03em;line-height:1.08;margin:14px 0 12px}
+.prog ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.prog li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:15.5px}
+.prog li::before{content:"";width:10px;height:10px;border-radius:50%;margin-top:8px;background:currentColor}
+.prog.m .name{background:var(--munch)} .prog.m li::before{background:var(--munch)} .prog.m{border-color:var(--munch-soft)}
+.prog.u .name{background:var(--ultra)} .prog.u li::before{background:var(--ultra)} .prog.u{border-color:var(--ultra-soft)}
+.prog.g .name{background:var(--multi)} .prog.g li::before{background:var(--multi)} .prog.g{border-color:var(--multi-soft)}
+
+section.coats .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-bottom:96px}
+.coatbox{background:var(--sun-soft);border-radius:32px;padding:44px}
+.coatbox .big{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:14px 0 16px}
+.coatbox p{margin:0 0 12px;color:#43362e}
+.voices{display:grid;gap:22px}
+.voice{background:var(--card);border-radius:28px;padding:30px;border:2px solid var(--line)}
+.voice p{font-size:19px;line-height:1.5;margin:0 0 14px}
+.voice cite{font-style:normal;font-size:14px;color:var(--muted)}
+.voice cite b{color:var(--ink)}
+.stars{color:#8a5a00;letter-spacing:3px;font-size:14px}
+
+.talk{background:var(--munch-soft)}
+.talk .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:96px;padding-bottom:96px;align-items:start}
+.talk p{color:#43362e;font-size:18px}
+.ghl{border:3px dashed #d8a6b8;border-radius:28px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:var(--card)}
+.ghl b{font-size:17px}
+.ghl span{font-size:14px;color:var(--muted);max-width:26em;margin-top:8px}
+footer{background:var(--ink);color:#E8DCD0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:34px;padding-bottom:34px;align-items:center}
+footer nav a{padding:6px 10px;font-weight:600}
+footer nav a:hover{background:transparent;text-decoration:underline}
+.proto{background:#1b1512;color:#cbbcaf;font-size:12.5px;text-align:center;padding:10px 16px}
+
+@media (max-width:1000px){
+  nav{display:none} header .btn{display:none} .menu{display:inline-flex}
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-top:16px;padding-bottom:56px}
+  .bento{height:440px}
+  .bento::before{width:300px;height:300px;right:-80px}
+  .fbox{grid-template-columns:1fr;padding:30px;border-radius:28px}
+  .scale{grid-template-columns:repeat(5,1fr);gap:6px}
+  .pgrid{grid-template-columns:1fr}
+  section.coats .wrap,.talk .wrap{grid-template-columns:1fr}
+  section.sizes .wrap,section.programs .wrap,.talk .wrap{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  header .wrap{height:72px}
+  .logo{font-size:21px}
+  .logo i{width:28px;height:28px;border-radius:10px}
+  .lede{font-size:18px}
+  .chips-row{display:none}
+  .bento{height:380px;gap:10px}
+  .tile{border-radius:22px}
+  .tag{font-size:12px;padding:7px 9px;left:10px;bottom:10px}
+  .tag small{font-size:11px}
+  .sz .ball{width:calc(var(--s) * .44px);height:calc(var(--s) * .44px);margin-bottom:10px;border-width:2px}
+  .sz h3{font-size:14px}
+  .sz p{font-size:11.5px}
+  .coatbox{padding:28px}
+  .coatbox .big{font-size:24px}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#" aria-label="Rocky Road Doodles home"><i aria-hidden="true"></i>Rocky Road Doodles</a>
+  <nav aria-label="Main"><a href="#">Sizes</a><a href="#">Munchkins</a><a href="#">Ultras</a><a href="#">Current litters</a><a href="#">Reviews</a></nav>
+  <a class="btn" href="#talk">Find my fit</a>
+  <button class="menu" aria-label="Open menu"><i></i></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">Bernedoodles from Micro to Standard</span>
+    <h1>The right dog for <u>your</u> life.</h1>
+    <p class="lede">Micros around 10–20 lbs, Munchkins around 15–25, full-size Standards, and the extra-Bernese Ultra. Tell us about your home and we’ll help you match size, energy and coat to it, not just to the cutest photo.</p>
+    <div class="ctas"><a class="btn" href="#finder">Find my fit</a><a class="btn alt" href="#">See current litters</a></div>
+    <div class="chips-row" aria-label="Programs"><span class="chip m">Munchkin</span><span class="chip">Micro</span><span class="chip">Petite Mini</span><span class="chip">Mini</span><span class="chip">Medium</span><span class="chip">Standard</span><span class="chip u">Ultra</span><span class="chip g">Multigenerational</span></div>
+  </div>
+  <div class="bento">
+    <div class="tile a"><img src="../img/rr/munchkin-sofa.jpg" alt="A tri-color Munchkin Bernedoodle puppy sitting on a white sofa"><div class="tag"><span class="dot" style="background:var(--munch)"></span>Munchkin Bernedoodle<small>Typically 15–25 lbs as adults</small></div></div>
+    <div class="tile"><img src="../img/rr/tri-flowers.jpg" alt="A tri-color Bernedoodle sitting among purple flowers" style="object-position:50% 30%"></div>
+    <div class="tile"><img src="../img/rr/pup-car.jpg" alt="A fluffy red and white Bernedoodle puppy sitting in a car seat" style="object-position:50% 35%"></div>
+  </div>
+</div></section>
+
+<section class="finder" id="finder"><div class="wrap">
+  <div class="fbox">
+    <div>
+      <span class="pill" style="background:#4a3c33;color:#FCE9C2">Find your fit · 4 questions</span>
+      <h2>Start with your life, not a size chart.</h2>
+      <div class="q"><b>How much dog do you want to carry?</b><div class="opts"><span class="opt on">Lap-size</span><span class="opt">Medium</span><span class="opt">Big and huggable</span></div></div>
+      <div class="q"><b>How much daily walking and play?</b><div class="opts"><span class="opt on">About 30–40 minutes</span><span class="opt">About an hour</span><span class="opt">We’re outdoors a lot</span></div></div>
+      <div class="q"><b>Anyone at home with allergies?</b><div class="opts"><span class="opt">No</span><span class="opt on">Yes, mild</span><span class="opt">Not sure</span></div></div>
+      <div class="q"><b>How soon would you like a puppy?</b><div class="opts"><span class="opt">As soon as we can</span><span class="opt on">Happy to wait for the right one</span></div></div>
+      <div class="concept">Concept. The matching rules would be written with the Rocky Road team.</div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="k">Families like yours often ask about</div>
+      <h3>Munchkin or Petite Mini</h3>
+      <ul>
+        <li>Munchkins are typically 15–25 lbs, with about 30–40 minutes of activity a day.</li>
+        <li>Munchkin waitlists can run longer. Petite Minis often have shorter waits.</li>
+        <li>With allergies at home, talk to us about coat type. No dog is guaranteed to be allergy-safe.</li>
+      </ul>
+      <a class="btn" href="#talk">Talk it through with us</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sizes"><div class="wrap">
+  <span class="pill">Sizes</span>
+  <h2>From lap-size to big and huggable.</h2>
+  <div class="scale">
+    <div class="sz"><div class="ball" style="--s:56"></div><h3>Micro</h3><p><b>about 10–20 lbs</b></p></div>
+    <div class="sz"><div class="ball" style="--s:74"></div><h3>Petite Mini</h3><p><mark class="confirm">range</mark></p></div>
+    <div class="sz"><div class="ball" style="--s:94"></div><h3>Mini</h3><p><mark class="confirm">range</mark></p></div>
+    <div class="sz"><div class="ball" style="--s:116"></div><h3>Medium</h3><p><mark class="confirm">range</mark></p></div>
+    <div class="sz"><div class="ball" style="--s:140"></div><h3>Standard</h3><p><mark class="confirm">range</mark></p></div>
+  </div>
+  <p class="note">Adult size depends on the parent pairing, so ask about the specific litter. <mark class="confirm">Owners to confirm</mark> weight ranges for each size from the size guide.</p>
+</div></section>
+
+<section class="programs"><div class="wrap">
+  <span class="pill">Programs</span>
+  <h2>Three ways to get the Bernedoodle you’re picturing.</h2>
+  <div class="pgrid">
+    <article class="prog m">
+      <div class="ph"><img src="../img/rr/munchkin-trio.jpg" alt="Three Munchkin Bernedoodle puppies lying together on a blanket"></div>
+      <div class="body"><span class="name">Munchkin</span><h3>The Bernedoodle look, scaled down</h3>
+        <ul><li>Bernese Mountain Dog, Poodle and Cavalier King Charles Spaniel ancestry</li><li>Typically 15–25 lbs as adults</li><li>About 30–40 minutes of walks and play a day</li><li>One of our rarest lines, so waitlists can run longer</li></ul></div>
+    </article>
+    <article class="prog u">
+      <div class="ph"><img src="../img/rr/pup-stump-tri.jpg" alt="A tri-color Bernedoodle puppy sitting on a tree stump"><div class="placeholder">Placeholder photo: swap in a confirmed Ultra from the gallery</div></div>
+      <div class="body"><span class="name">Ultra</span><h3>More Bernese in the mix</h3>
+        <ul><li>A strong Bernese Mountain Dog infusion</li><li>Bred to keep the signature Bernese look</li><li>Bred for low-shedding coats. Shedding still varies</li></ul></div>
+    </article>
+    <article class="prog g">
+      <div class="ph"><img src="../img/rr/litter-lineup.jpg" alt="A litter of Bernedoodle puppies lined up on a couch" style="object-position:30% 50%"><div class="placeholder">Placeholder photo: swap in a confirmed multigen litter</div></div>
+      <div class="body"><span class="name">Multigenerational</span><h3>Bred toward consistency</h3>
+        <ul><li>Two Bernedoodle parents, generation after generation</li><li>Aims for more predictable coats and looks over time</li><li>Each puppy’s mix still varies a little</li></ul></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="coats"><div class="wrap">
+  <div class="coatbox">
+    <span class="pill" style="background:#fff">Coats and allergies</span>
+    <p class="big">Coat texture and shedding vary, and no dog is guaranteed to be allergy-safe.</p>
+    <p>We select for low-shedding coats while keeping the Bernese look. If allergies matter in your home, tell us early. F1B puppies, for example, usually have fairly consistent low- to non-shedding coats and can suit families with mild allergies.</p>
+    <p>Ask us which coat types to expect in each litter.</p>
+  </div>
+  <div class="voices">
+    <div class="voice"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Our family had allergy concerns, along with a lot of other preferences. We decided on a multigenerational Bernedoodle… We decided on the petite mini size, and Rocky Road were great to work with.”</p><cite><b>Jamie</b> · Google review, October 2026</cite></div>
+    <div class="voice"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Also love the straighter hair option they offer, easier to maintain with all the non shedding benefits!”</p><cite><b>Amanda B.</b> · Google review, November 2026</cite></div>
+  </div>
+</div></section>
+
+<section class="talk" id="talk"><div class="wrap">
+  <div>
+    <span class="pill" style="background:#fff">Not sure yet?</span>
+    <h2>Tell us about your home. We’ll help you choose.</h2>
+    <p>Who lives with you, how much space you have, how active you are and whether anyone has allergies. Our team replies by text.</p>
+  </div>
+  <div class="ghl" role="note" aria-label="Form slot"><b>GoHighLevel inquiry form goes here</b><span>The existing Rocky Road form, embedded as it is today. Not rebuilt in this prototype.</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#" style="color:#fff"><i aria-hidden="true"></i>Rocky Road Doodles</a>
+  <nav aria-label="Footer" style="display:flex;flex-wrap:wrap"><a href="#">Size guide</a><a href="#">Munchkin guide</a><a href="#">Pricing</a><a href="#">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+</div></footer>
+<div class="proto">Prototype C for review. Not the live site. Photos, facts and review quotes are from rockyroaddoodles.com.</div>
+<a href="../" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(20,20,20,.86);color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:12px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; All six directions</a>
+</body>
+</html>
