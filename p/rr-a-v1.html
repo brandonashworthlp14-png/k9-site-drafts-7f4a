@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocky Road Doodles · Prototype A · Raised in a home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --choc:#2B1D16; --cream:#FBF6EF; --almond:#EADBC8; --rust:#9A4E1C; --rust-on-almond:#8A4516;
+  --muted:#6B5A4E; --peach:#F3C9A0; --line:#DCCBB6;
+  --serif:"Newsreader", Georgia, serif; --sans:"Instrument Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--choc);font-family:var(--sans);font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px, env(safe-area-inset-left))}
+.util{background:var(--choc);color:var(--cream);font-size:13px;letter-spacing:.02em}
+.util .wrap{display:flex;gap:28px;justify-content:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.util span{opacity:.92}
+header.site{border-bottom:1px solid var(--line);background:var(--cream)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo{display:flex;flex-direction:column;line-height:1;text-decoration:none}
+.logo b{font-family:var(--serif);font-style:italic;font-weight:600;font-size:30px;letter-spacing:-.01em}
+.logo small{font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin-top:4px;color:var(--muted)}
+nav.main{display:flex;gap:30px;font-size:15px;font-weight:500}
+nav.main a{text-decoration:none}
+nav.main a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--choc);color:var(--cream);text-decoration:none;font-weight:600;font-size:16px;border:2px solid var(--choc)}
+.btn.ghost{background:transparent;color:var(--choc)}
+.menu{display:none;width:48px;height:48px;border:1px solid var(--line);border-radius:12px;align-items:center;justify-content:center;background:transparent}
+.menu i{display:block;width:20px;height:2px;background:var(--choc);box-shadow:0 6px 0 var(--choc),0 -6px 0 var(--choc)}
+
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.3vw,76px);line-height:.98;letter-spacing:-.025em;margin:18px 0 26px}
+h1 em{color:var(--rust);font-weight:500}
+.lede{font-size:20px;line-height:1.55;max-width:34em;color:#3d2c22;margin:0 0 34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.textlink{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;padding:12px 4px}
+.mini-review{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:16px;max-width:520px}
+.stars{color:var(--rust);letter-spacing:2px;font-size:15px;white-space:nowrap}
+.mini-review p{margin:0;font-family:var(--serif);font-size:19px;font-style:italic;line-height:1.4}
+.mini-review cite{display:block;font-style:normal;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
+.collage{position:relative;padding-bottom:70px}
+.collage .big{aspect-ratio:4/5;object-fit:cover;width:86%;margin-left:auto;border-radius:6px}
+.collage .small{position:absolute;left:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;border:10px solid var(--cream);border-radius:6px;box-shadow:0 18px 40px rgba(43,29,22,.18)}
+.collage figcaption{position:absolute;right:0;bottom:2px;width:40%;font-size:13px;color:var(--muted);line-height:1.45}
+
+section.live{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section.live .wrap{padding-top:96px;padding-bottom:104px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:56px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 0}
+.sec-head p{margin:0;color:#46352a;font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.trio figure{margin:0}
+.trio img{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:4px}
+.trio .num{font-family:var(--serif);font-style:italic;color:var(--rust);font-size:22px;margin:20px 0 4px}
+.trio h3{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.15;margin:0 0 10px}
+.trio p{margin:0;color:#46352a;font-size:16px}
+.trio blockquote{margin:0;font-size:16px;color:#46352a}
+.trio blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:8px}
+.src{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+.quote{background:var(--almond)}
+.quote .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center;padding-top:96px;padding-bottom:96px}
+.quote img{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:4px}
+.quote blockquote{margin:0}
+.quote blockquote p{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.18;letter-spacing:-.015em;margin:0 0 28px}
+.quote blockquote p::before{content:"“";color:var(--rust-on-almond)}
+.quote blockquote p::after{content:"”";color:var(--rust-on-almond)}
+.quote cite{font-style:normal;font-weight:600;font-size:15px}
+.quote cite span{font-weight:400;color:#57463b}
+
+.home .wrap{padding-top:100px;padding-bottom:100px}
+.home .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 28px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 10px;line-height:1.2}
+.card p{margin:0;color:#46352a;font-size:16px}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:14px;display:block}
+.amanda{margin-top:28px;background:var(--choc);color:var(--cream);border-radius:10px;padding:34px 36px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.amanda img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--peach)}
+.amanda p{margin:0;font-family:var(--serif);font-size:24px;line-height:1.35;font-style:italic}
+.amanda cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--peach);margin-top:10px}
+
+.steps .wrap{padding-top:20px;padding-bottom:100px}
+.steps ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--choc)}
+.steps li{padding:28px 32px 0 0}
+.steps li b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:44px;color:var(--rust);display:block;line-height:1}
+.steps li h3{font-family:var(--serif);font-weight:600;font-size:25px;margin:14px 0 8px}
+.steps li p{margin:0;color:#46352a;font-size:16px}
+
+.inquire{background:var(--choc);color:var(--cream)}
+.inquire .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:96px;padding-bottom:96px;align-items:start}
+.inquire h2{color:var(--cream)}
+.inquire p{color:#E9DCCD;font-size:18px}
+.ghl{border:2px dashed #8f7a69;border-radius:12px;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:rgba(255,255,255,.04)}
+.ghl b{font-size:17px}
+.ghl span{font-size:14px;color:#D9C9B8;max-width:26em;margin-top:8px}
+footer{background:#1E140F;color:#D9C9B8;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:36px;padding-bottom:36px}
+footer .logo b{color:var(--cream)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+.proto{background:#140d0a;color:#bfae9c;font-size:12.5px;text-align:center;padding:10px 16px}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .menu{display:inline-flex}
+  header .btn{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:40px;padding-top:40px;padding-bottom:64px}
+  .sec-head{grid-template-columns:1fr;gap:16px}
+  .trio{grid-template-columns:1fr;gap:48px}
+  .quote .wrap{grid-template-columns:1fr;gap:36px;padding-top:64px;padding-bottom:64px}
+  .home .grid{grid-template-columns:1fr}
+  .steps ol{grid-template-columns:1fr}
+  .steps li{padding:26px 0;border-bottom:1px solid var(--line)}
+  .inquire .wrap{grid-template-columns:1fr;gap:36px;padding-top:64px;padding-bottom:64px}
+  section.live .wrap,.home .wrap{padding-top:64px;padding-bottom:64px}
+  .amanda{grid-template-columns:1fr;padding:28px}
+  .amanda img{width:88px;height:88px}
+  .util .wrap{gap:6px 18px;font-size:12px}
+  .util span:nth-child(3){display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  header.site .wrap{height:68px}
+  .logo b{font-size:25px}
+  .lede{font-size:18px}
+  .hero .wrap{padding-top:20px;gap:28px}
+  .collage{order:-1;padding-bottom:0}
+  .collage .big{width:100%;aspect-ratio:5/4;object-position:50% 40%}
+  .collage .small,.collage figcaption{display:none}
+  h1{margin-top:12px}
+  .mini-review{flex-direction:column;gap:8px}
+  .btn{width:100%}
+  .textlink{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>Family-raised Bernedoodles</span><span>Salt Lake City area, Utah</span><span>Flight nanny delivery across the U.S.</span></div></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="#" aria-label="Rocky Road Doodles home"><b>Rocky Road</b><small>Doodles</small></a>
+  <nav class="main" aria-label="Main"><a href="#">Current litters</a><a href="#">Moms &amp; Dads</a><a href="#">Sizes</a><a href="#">Reviews</a><a href="#">FAQ</a></nav>
+  <a class="btn" href="#inquire">Join the waitlist</a>
+  <button class="menu" aria-label="Open menu"><i></i></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Bernedoodles, raised by families</div>
+    <h1>Raised in a home,<br> <em>not a kennel.</em></h1>
+    <p class="lede">Our moms live with guardian families. Our puppies grow up in family homes around Salt Lake City, where they’re socialized, loved and prepared for life with people. So your home is never their first one.</p>
+    <div class="cta-row"><a class="btn" href="#">See current litters</a><a class="textlink" href="#live">How we raise them</a></div>
+    <div class="mini-review">
+      <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+      <p>“We really liked how the puppies were raised in homes rather than kennels.”<cite>Karla R., Google review, November 2026</cite></p>
+    </div>
+  </div>
+  <figure class="collage" style="margin:0">
+    <img class="big" src="../img/rr/team-living-room.jpg" alt="Two women sitting on a living room floor with a litter of tri-color puppies and their mom">
+    <img class="small" src="../img/rr/newborns.jpg" alt="A litter of newborn Bernedoodle puppies asleep on a knit blanket on a couch">
+    <figcaption>At home with a litter and their mom. Photos from Rocky Road Doodles.</figcaption>
+  </figure>
+</div></section>
+
+<section class="live" id="live"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Where our dogs actually live</div><h2>Real couches, real families, real life from the start.</h2></div>
+    <p>We do not use kennel facilities. Our parent dogs live in their own forever homes, and our puppies are raised in family environments. You should be able to see that before you choose us.</p>
+  </div>
+  <div class="trio">
+    <figure>
+      <img src="../img/rr/two-dogs-home.jpg" alt="Two adult Bernedoodles sitting together in a bright family living room">
+      <div class="num">01</div>
+      <h3>Moms live with guardian families</h3>
+      <p>All of our moms live full time with guardian families, as the center of attention. When a mom retires, she simply stays home. No rehoming.</p>
+      <div class="src">From our FAQ: “Are your moms in guardian homes?”</div>
+    </figure>
+    <figure>
+      <img src="../img/rr/team-mom-litter.jpg" alt="Two women sitting on a bed beside a mom dog and her puppies">
+      <div class="num">02</div>
+      <h3>Puppies grow up in family homes</h3>
+      <p>Puppies are raised in family homes around Salt Lake City, where they’re socialized, loved and prepared for life with people. They go home at eight weeks.</p>
+      <div class="src">From our home page and FAQ</div>
+    </figure>
+    <figure>
+      <img src="../img/rr/litter-lineup.jpg" alt="Six Bernedoodle puppies in a row on a couch" style="object-position:50% 65%">
+      <div class="num">03</div>
+      <h3>A team that helps you choose</h3>
+      <blockquote>“RRD communication is great, having a full team working with us to select the puppy that best fit our family and to prepare for receiving our puppy.”<cite>Alicia M., Google review, October 2026</cite></blockquote>
+    </figure>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <img src="../img/rr/pup-cushion-tri.jpg" alt="A tri-color Bernedoodle puppy sitting on a cushion indoors">
+  <blockquote>
+    <p>Rocky Road Doodles are ethical breeders who raise pups made for families. Having 4 kids, the temperament of a family dog that suits our active lifestyle was a top priority.</p>
+    <cite>Carrie <span>· Google review, October 2026 · shown on rockyroaddoodles.com/reviews</span></cite>
+  </blockquote>
+</div></section>
+
+<section class="home"><div class="wrap">
+  <div class="eyebrow">What a home start means for you</div>
+  <h2>They come home with a head start.</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">House manners</span><h3>Potty basics, started early</h3><p>We litter or turf train most puppies from about three weeks. By the time they wean, they typically have the idea.</p></div>
+    <div class="card"><span class="tag">Health</span><h3>Vet-checked before they leave</h3><p>Dewormed five times, first vaccinations and a vet health check at six to eight weeks, with records in hand.</p></div>
+    <div class="card"><span class="tag">First night</span><h3>A swag bag for the first night</h3><p>Collar and leash, the food they know, a toy, a Snuggle Puppy, a blanket, a brush, and their health certificate.</p></div>
+  </div>
+  <div class="amanda">
+    <img src="../img/rr/pup-autumn.jpg" alt="A tri-color Bernedoodle puppy sitting on a tree stump in front of yellow autumn trees">
+    <div><p>“Our puppy slept through the night since day one and potty trained so easily, she clearly had a great start.”</p><cite>Amanda B., Google review, November 2026</cite></div>
+  </div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Three steps from waitlist to your front door.</h2>
+  <ol>
+    <li><b>1</b><h3>Join the waitlist</h3><p>A $500 deposit holds your place in line. It goes toward your puppy, and if the right puppy isn’t in a litter, it rolls over to a later one.</p></li>
+    <li><b>2</b><h3>Choose at six to seven weeks</h3><p>Families choose in deposit order, and our team helps you find the puppy that fits your family best.</p></li>
+    <li><b>3</b><h3>Home at eight weeks</h3><p>Pick up in Salt Lake City, or book a flight nanny to carry your puppy in the cabin to an airport near you. Never cargo.</p></li>
+  </ol>
+</div></section>
+
+<section class="inquire" id="inquire"><div class="wrap">
+  <div>
+    <div class="eyebrow" style="color:var(--peach)">Start here</div>
+    <h2>Tell us about your family.</h2>
+    <p>Who’s at home, how big a dog you’d love, and when you’re hoping to bring one home. We’ll reply shortly by text.</p>
+    <p style="font-size:14px;color:#cdbba8">Deposits and down payments are non-refundable. Read the deposit rules and the puppy contract before you commit.</p>
+  </div>
+  <div class="ghl" role="note" aria-label="Form slot">
+    <b>GoHighLevel inquiry form goes here</b>
+    <span>The existing Rocky Road form, embedded as it is today. Not rebuilt in this prototype.</span>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#"><b>Rocky Road</b><small style="color:#bfae9c">Doodles</small></a>
+  <nav aria-label="Footer"><a href="#">Current litters</a><a href="#">Guardian program</a><a href="#">Pricing</a><a href="#">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+  <div>Owned and operated by Canine Concepts LLC</div>
+</div></footer>
+<div class="proto">Prototype A for review. Not the live site. Photos and review quotes are from rockyroaddoodles.com.</div>
+<a href="../" style="position:fixed;right:14px;bottom:14px;z-index:99;background:rgba(20,20,20,.86);color:#fff;font:600 13px/1 system-ui,-apple-system,sans-serif;padding:12px 15px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)">&larr; All six directions</a>
+</body>
+</html>
